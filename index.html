@@ -117,7 +117,7 @@ h2.serif{font-size:clamp(44px,7vw,96px);line-height:1;margin:0}
 .push h3 .arrow{margin-top:2px}
 .push p{font-size:13px;color:#bdbdbd;text-align:center;margin:12px 0 0}
 @media(max-width:900px){.push{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* CERTIFICATES ("Others") */
+/* CERTIFICATIONS */
 .certs-sec{background:var(--white);color:var(--ink)}
 .certs-sec .lead{max-width:62ch;margin-top:12px;color:#555}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;align-items:center}
@@ -225,7 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .soloback{display:none;justify-content:flex-end;margin-bottom:10px}body.solo .soloback{display:flex}
 .soloback .back{color:inherit;opacity:.8}.soloback .back:hover{opacity:1}
 /* extras + music */
-.isles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
+.isles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:44px}
 .isle{position:relative;display:block;text-decoration:none;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;background:#111}
 .isle img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(.25) brightness(.8);transition:transform .5s,filter .5s}
 .isle:hover img{transform:scale(1.04);filter:none}
@@ -240,7 +240,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tune video{width:100%;max-height:560px;background:#111;border:1px solid #2a2a2a;border-radius:16px;display:block}
 .tune figcaption{margin-top:12px}.tune b{display:block;font-size:19px}.tune i{font-style:normal;color:var(--btn);font-size:12px;font-weight:700;letter-spacing:.05em;margin-right:8px}.tune span{color:#9a9a9a;font-size:14px}
 .vsea{margin-top:60px}.vbot{background:#161616}.vbot .vfoot{margin-top:0;border-top:0}
-@media(max-width:640px){.isles{grid-template-columns:1fr}}
+@media(max-width:900px){.isles{grid-template-columns:1fr 1fr}}@media(max-width:640px){.isles{grid-template-columns:1fr}}
+.logbook{margin-top:40px;border-top:1px solid #2a2a2a}
+.entry{display:grid;grid-template-columns:130px 1fr auto;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid #2a2a2a;text-decoration:none;color:inherit}
+.entry time{color:#8d8d8d;font-size:14px}.entry b{display:block;font:400 clamp(22px,2.2vw,28px)/1.25 "Gilda Display",Georgia,serif}.entry span{color:#a8a8a8;font-size:15px;display:block;margin-top:6px;max-width:68ch}
+.entry i{font-style:normal;color:var(--btn);font-size:14px;font-weight:600;white-space:nowrap}
+.entry:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.entry{grid-template-columns:1fr;gap:6px}}
 /* swimming + project media */
 .swims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:40px}
 .swim{margin:0}
@@ -272,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <nav class="grid" aria-label="Sections">
    <a class="b" href="#about">About</a><a class="b" href="#work">Work Experiences</a><a class="b" href="#research">Researches</a>
    <a class="b" href="#projects">Projects</a><a class="b" href="#gadgets">Gadget Reviews</a><a class="b" href="#recipes">Recipes by Ishan</a>
-   <a class="b" href="#involvements">Involvements</a><a class="b" href="#others">Others</a><a class="b" href="#contact">Contact</a>
+   <a class="b" href="#involvements">Involvements</a><a class="b" href="#certifications">Certifications</a><a class="b" href="#contact">Contact</a>
    <a class="b swim" href="#extras">Extras</a>
   </nav>
   <a class="wwm" href="#contact"><span class="arrow"></span>Work with me today</a>
@@ -318,8 +324,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <div class="push" id="pushList"></div>
 </div></section>
 
-<section class="sec certs-sec" id="others"><div class="wrap">
- <h2 class="serif">Certificates</h2><p class="quote" data-q="certificates" style="color:#666"></p>
+<section class="sec certs-sec" id="certifications"><div class="wrap">
+ <h2 class="serif">Certifications</h2><p class="quote" data-q="certificates" style="color:#666"></p>
  <p class="lead">Courses, trainings and recognitions. Select a preview to enlarge it, or open the original PDF.</p>
  <div class="filters" id="filters"><input class="search" id="q" type="search" placeholder="Search by course, issuer or skill" aria-label="Search certificates"></div>
  <p class="count" id="count" aria-live="polite"></p>
@@ -339,6 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="view" data-view="extras" aria-label="Extras"></section>
 <section class="view" data-view="swimming" aria-label="Swimming"></section>
 <section class="view" data-view="music" aria-label="Music"></section>
+<section class="view" data-view="blogs" aria-label="Blogs"></section>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate preview">
  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption>
@@ -365,9 +372,9 @@ $("#langList").innerHTML=LANGUAGES.map(l=>`<div class="lang" style="--p:${Math.m
 const ll=$("#langList");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ll.classList.add("go");io.disconnect()}},{threshold:.3});io.observe(ll)}else ll.classList.add("go");
 // waves between sections that change colour; a little ship sails the first one
-const C={home:"#000",education:"#255d2f",about:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",others:"#fff",contact:"#000"};
+const C={home:"#000",education:"#255d2f",about:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",certifications:"#fff",contact:"#000"};
 const ids=Object.keys(C);
-const SOLO=["work","research","projects","involvements","others"];
+const SOLO=["work","research","projects","involvements","certifications"];
 const wavePath=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};
 const mkWave=(from,to,ship)=>{const d=document.createElement("div");d.className="wave mwave";d.setAttribute("aria-hidden","true");d.style.setProperty("--from",from);d.style.setProperty("--to",to);
  d.innerHTML=`<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${wavePath(55,22)}"/><path d="${wavePath(75,16)}"/></svg>`+(ship?`<div class="sailer">${boat}</div>`:"");return d};
@@ -390,8 +397,8 @@ $("#collab").href="mailto:"+SITE.email;
 
 let lf=null;
 // recipes + gadgets views (same layout as the Canva pages)
-const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music"};
-const VIEWS=["recipes","gadgets","extras","swimming","music"];
+const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN",blogs:"THE CAPTAIN'S LOG"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music",blogs:"Blogs"};
+const VIEWS=["recipes","gadgets","extras","swimming","music","blogs"];
 const sea=()=>{const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};return `<div class="wave vsea" aria-hidden="true" style="--from:#000;--to:#161616"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg><div class="sailer">${boat}</div></div>`};
 const logq=k=>QUOTES[k]?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES[k])}</em></p>`:"";
 for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
@@ -417,6 +424,11 @@ document.querySelector('[data-view=extras]').innerHTML=`<div class="wrap"><div c
  <h2>Music</h2><p class="intro">${esc(m.intro)}</p><div class="insts">${m.instruments.map(i=>`<span>${esc(i)}</span>`).join("")}</div>${logq("music")}
  <div class="tunes">${m.clips.map(c=>`<figure class="tune"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><i>${esc(c.inst.toUpperCase())}</i><span>${esc(c.text)}</span></figcaption></figure>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">More on Instagram ↗</a><span>${esc(m.handle)}</span></div>
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
+{const m=BLOGS;document.querySelector('[data-view=blogs]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.blogs}</span><a class="back" href="#extras">← Back to Extras</a></div>
+ <h2>Blogs</h2><p class="intro">${esc(m.intro)}</p>${logq("blogs")}
+ <div class="logbook">${m.posts.map(p=>`<a class="entry" href="${esc(p.url)}" target="_blank" rel="noopener"><time>${esc(p.date)}</time><div><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div><i>Read on Medium ↗</i></a>`).join("")}</div>
+ <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">All posts on Medium ↗</a><span>${esc(m.handle)}</span></div>
  </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
 document.querySelectorAll('.view video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
 // project photos
@@ -446,7 +458,7 @@ $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);const isView=VIEWS.includes(h),solo=SOLO.includes(h);
+function route(){if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);const isView=VIEWS.includes(h),solo=SOLO.includes(h);
  document.body.classList.toggle("alt",isView);document.body.classList.toggle("solo",solo);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
  ids.forEach(id=>{document.getElementById(id).style.display=solo?(id===h?"":"none"):(SOLO.includes(id)?"none":"")});

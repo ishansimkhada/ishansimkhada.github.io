@@ -190,12 +190,32 @@ const SWIMMING = {
 QUOTES.swimming = "Out on the water, every stroke is a little bit of freedom.";
 QUOTES.extras = "Even the longest voyage needs a little time ashore.";
 QUOTES.music = "Every ship needs a song to sail by.";
+QUOTES.blogs = "A good captain writes down the voyage, storms included.";
 
 /* EXTRAS: the pages behind the "Extras" button on the home page */
 const EXTRAS = [
   { id: "swimming", title: "Swimming", text: "Strokes, drills and quiet time underwater.", poster: "media/swim-montage.jpg" },
-  { id: "music", title: "Music", text: "Keyboard and guitar covers, from sea shanties to rock solos.", poster: "media/music-binks-sake.jpg" }
+  { id: "music", title: "Music", text: "Keyboard and guitar covers, from sea shanties to rock solos.", poster: "img/music-cover.jpg" },
+  { id: "blogs", title: "Blogs", text: "Thoughts on engineering student life, Nepal and growing up.", poster: "img/blogs-cover.svg" }
 ];
+
+/* BLOGS: my posts on Medium. Newest first. To add one: copy a line and change the title, date, text and link. */
+const BLOGS = {
+  intro: "I write on Medium about life as an engineering student in Nepal, the country around me, and whatever I can't stop thinking about.",
+  url: "https://medium.com/@ishaanchamp101", handle: "@ishaanchamp101",
+  posts: [
+    { title: "What If Every Day Was Our Birthday?", date: "14 Aug 2026", text: "Turning 20, and wishing we treated ordinary days with the patience and gratitude we save for birthdays.", url: "https://ishaanchamp101.medium.com/what-if-every-day-was-our-birthday-a1ab878198bf" },
+    { title: "The Effect of Personal Life on Academic Life", date: "14 Aug 2026", text: "How what happens at home, good or bad, shows up in a student's grades.", url: "https://ishaanchamp101.medium.com/the-effect-of-personal-life-on-academic-life-e46b7658d4b2" },
+    { title: "Nepali Civil Servants Suck", date: "9 Aug 2026", text: "Frustrations from government offices, and a call for public service that respects the public.", url: "https://ishaanchamp101.medium.com/nepali-civil-servants-suck-c3ad76742ee9" },
+    { title: "Do Nepali People Really Understand Traffic Signs?", date: "28 Jul 2026", text: "What our survey found: people recognise road signs but often read them wrong.", url: "https://ishaanchamp101.medium.com/do-nepali-people-really-understand-traffic-signs-ae1372fec16d" },
+    { title: "We Need Some Serious Changes", date: "8 Jun 2026", text: "Nepal's problems start with everyday shortcuts, from punctuality to public toilets.", url: "https://ishaanchamp101.medium.com/we-need-some-serious-changes-7f50d02c4139" },
+    { title: "Is It Okay to Not Have a Plan in Life?", date: "22 May 2026", text: "On not having one fixed passion, and the freedom of exploring many.", url: "https://ishaanchamp101.medium.com/is-it-okay-to-not-have-a-plan-in-life-eeef05c55d56" },
+    { title: "Hacking Through a Civil Engineering Degree", date: "19 May 2026", text: "Practical tips for BE students in Nepal: grades, CVs, mentors, internships, clubs, software and portfolios.", url: "https://ishaanchamp101.medium.com/hacking-through-a-civil-engineering-degree-perfect-ways-to-become-cool-during-be-studies-in-nepal-076ba32ac7a1" },
+    { title: "Time Management in an Engineering Student's Life", date: "18 May 2026", text: "Juggling classes, backlogs and extracurriculars, and why there is no single formula.", url: "https://ishaanchamp101.medium.com/time-management-in-an-engineering-students-life-860602b7328d" },
+    { title: "Stages of a Nepali Civil Engineering Student During Bachelors", date: "17 May 2026", text: "Year one excitement, year two reality, year three doubts. Year four: to be continued.", url: "https://ishaanchamp101.medium.com/stages-of-a-nepali-civil-engineering-student-during-bachelors-080eea15ea88" },
+    { title: "A Visit to an Enjoyable yet Inspiring Farm", date: "13 Mar 2025", text: "Permaculture, the APPA approach and farm-to-table food at Okharbot Organic Farm, Dhulikhel.", url: "https://ishaanchamp101.medium.com/a-visit-to-an-enjoyable-yet-inspiring-farm-ff18fae39412" }
+  ]
+};
 
 /* MUSIC: clips from my Instagram. Each has a video, a still image, a title, the instrument and a line of text. */
 const MUSIC = {
