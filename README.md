@@ -47,7 +47,7 @@ If you use Cloudflare, set those records to "DNS only" (grey cloud) while GitHub
 
 ## 4. Ads (Google AdSense)
 
-The site is set up for Google AdSense auto ads, but ads stay switched off until you have a publisher ID.
+The site runs Google AdSense auto ads with publisher ID `ca-pub-6922754696758233` (in the head of `index.html` and `privacy.html`, and in `ads.txt`). The steps below are how it was switched on, in case you ever change the ID.
 
 1. Apply at adsense.google.com with your site address. Google gives you a publisher ID that starts with `ca-pub-`.
 2. In `index.html` and `privacy.html`, find `ca-pub-XXXXXXXXXXXXXXXX` near the top. Replace it with your ID (it appears twice in each file), then delete the `<!--` line above the two tags and the `-->` line below them.
