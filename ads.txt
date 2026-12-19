@@ -1,5 +1,1 @@
-# ads.txt for ishansimkhada.com.np
-# Switched off until the Google AdSense account is approved.
-# To switch on: replace XXXXXXXXXXXXXXXX with the digits of your publisher ID
-# (ca-pub-1234... becomes pub-1234...) and delete the "# " at the start of the line below.
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-6922754696758233, DIRECT, f08c47fec0942fa0
