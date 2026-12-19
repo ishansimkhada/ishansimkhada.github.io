@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ishan Simkhada</title>
 <meta name="description" content="Ishan Simkhada: civil engineering student at Pulchowk Campus. Projects, research, involvements and certificates.">
+<!-- Google AdSense (auto ads). Switched off until the AdSense account gives a publisher ID.
+     To switch on: replace both ca-pub-XXXXXXXXXXXXXXXX with your ID and delete the two comment
+     marker lines around the tags. Do the same in privacy.html and ads.txt. See README. -->
+<!--
+<meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -220,6 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .langs.go .fill{width:var(--p)}.langs.go .boat{left:var(--p)}
 @media(prefers-reduced-motion:reduce){.fill,.boat{transition:none}}
 .anchor-foot{display:inline-flex;gap:8px;align-items:center}
+.flinks{display:inline-flex;gap:22px;flex-wrap:wrap}
 
 /* solo pages: work, research, projects, involvements, certificates open on their own */
 .soloback{display:none;justify-content:flex-end;margin-bottom:10px}body.solo .soloback{display:flex}
@@ -337,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
  <div class="cgrid2" id="contactList"></div>
  <a class="collab" href="mailto:ishan.simkhada11@gmail.com" id="collab"><span class="arrow"></span>Let’s collaborate</a>
 </div></section>
-<footer><div class="wrap"><span id="foot"></span><a class="anchor-foot" href="#home">Set sail back to the top</a></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span class="flinks"><a href="privacy.html">Privacy Policy</a><a class="anchor-foot" href="#home">Set sail back to the top</a></span></div></footer>
 </main>
 
 <section class="view" data-view="recipes" aria-label="Recipes by Ishan"></section>
@@ -406,30 +414,30 @@ for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
  <h2>${TITLE[k]}</h2><p class="intro">${esc(m.intro)}</p>${logq(k)}
  <div class="vids">${m.items.map((it,i)=>`<a class="vid" href="${esc(m.url)}" target="_blank" rel="noopener"><div class="box"><span class="num">0${i+1}</span><span class="play"></span></div><b>${esc(it)}</b><span>Watch on ${esc(m.where)} ↗</span></a>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">Follow me on ${esc(m.where)} ↗</a><span>${esc(m.handle)}</span></div>
- </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`}
 
 // swimming page
 {const m=SWIMMING;document.querySelector('[data-view=swimming]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.swimming}</span><a class="back" href="#extras">← Back to Extras</a></div>
  <h2>Swimming</h2><p class="intro">${esc(m.intro)}</p>${logq("swimming")}
  <div class="swims">${m.clips.map(c=>`<figure class="swim"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><span>${esc(c.text)}</span></figcaption></figure>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">More on Instagram ↗</a><span>${esc(m.handle)}</span></div>
- </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`;
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`;
  document.querySelectorAll('.swim video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.swim video').forEach(o=>{if(o!==v)o.pause()})))}
 // extras page and music page
 document.querySelector('[data-view=extras]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.extras}</span><a class="back" href="#home">← Back to home</a></div>
  <h2>Extras</h2><p class="intro">What I get up to when I'm not at a desk or on site. Pick an island.</p>${logq("extras")}
  <div class="isles">${EXTRAS.map(x=>`<a class="isle" href="#${esc(x.id)}"><img src="${esc(x.poster)}" alt=""><div class="cap"><b>${esc(x.title)}</b><span>${esc(x.text)}</span><br><span class="go">Set course →</span></div></a>`).join("")}</div>
- </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`;
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`;
 {const m=MUSIC;document.querySelector('[data-view=music]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.music}</span><a class="back" href="#extras">← Back to Extras</a></div>
  <h2>Music</h2><p class="intro">${esc(m.intro)}</p><div class="insts">${m.instruments.map(i=>`<span>${esc(i)}</span>`).join("")}</div>${logq("music")}
  <div class="tunes">${m.clips.map(c=>`<figure class="tune"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><i>${esc(c.inst.toUpperCase())}</i><span>${esc(c.text)}</span></figcaption></figure>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">More on Instagram ↗</a><span>${esc(m.handle)}</span></div>
- </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`}
 {const m=BLOGS;document.querySelector('[data-view=blogs]').innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL.blogs}</span><a class="back" href="#extras">← Back to Extras</a></div>
  <h2>Blogs</h2><p class="intro">${esc(m.intro)}</p>${logq("blogs")}
  <div class="logbook">${m.posts.map(p=>`<a class="entry" href="${esc(p.url)}" target="_blank" rel="noopener"><time>${esc(p.date)}</time><div><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div><i>Read on Medium ↗</i></a>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">All posts on Medium ↗</a><span>${esc(m.handle)}</span></div>
- </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)}</span></div></div></div>`}
+ </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`}
 document.querySelectorAll('.view video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
 // project photos
 document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(!p.photos&&!p.video)return;
