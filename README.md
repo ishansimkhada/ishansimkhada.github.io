@@ -44,3 +44,16 @@ After you buy `ishansimkhada.com` (or get `ishansimkhada.com.np`):
 3. After DNS updates (from a few minutes up to a day), tick **Enforce HTTPS** on the same Pages settings screen.
 
 If you use Cloudflare, set those records to "DNS only" (grey cloud) while GitHub issues the HTTPS certificate.
+
+## 4. Ads (Google AdSense)
+
+The site is set up for Google AdSense auto ads, but ads stay switched off until you have a publisher ID.
+
+1. Apply at adsense.google.com with your site address. Google gives you a publisher ID that starts with `ca-pub-`.
+2. In `index.html` and `privacy.html`, find `ca-pub-XXXXXXXXXXXXXXXX` near the top. Replace it with your ID (it appears twice in each file), then delete the `<!--` line above the two tags and the `-->` line below them.
+3. In `ads.txt`, replace `XXXXXXXXXXXXXXXX` with the digits of your ID (`pub-` plus the numbers, without `ca-`) and delete the `# ` at the start of the last line.
+4. Commit. Then select **Verify** in AdSense.
+5. Once approved, in AdSense go to **Ads → your site → Auto ads**: keep the ad load low so the portfolio stays readable, and switch off any formats you dislike (for example vignette or anchor ads).
+6. In AdSense **Privacy & messaging**, turn on the European regulations consent message. The privacy page says visitors from the EEA, UK and Switzerland are asked for consent, and this is what does it.
+
+The privacy policy is `privacy.html`, linked from the footer. Change its "Last updated" date when you edit it.
