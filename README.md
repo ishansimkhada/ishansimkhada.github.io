@@ -33,6 +33,10 @@ A free website hosted on GitHub Pages. Nothing here costs money except the domai
 
 **SEDS certificate:** its PDF is 22 MB, so the button links to Google Drive. In Drive, set that file to "Anyone with the link can view". If you'd rather host it here, upload it to `certs/` and change its `pdf:` line.
 
+**Engineering Shorts page:** edit `SHORTS` in `content.js`. Videos and covers are in `media/` and start with `short-`.
+
+**Shake Test page:** edit `SHAKETEST` in `content.js`. `shake-test/play.html` is the web game (ad previews switched off) and `shake-test/shake-test.apk` is the Android download. Replace both when the game is updated; the new APK must be signed with the same key and have a higher version code.
+
 ## 3. Connect your own domain (optional)
 
 After you buy `ishansimkhada.com` (or get `ishansimkhada.com.np`):

@@ -37,7 +37,9 @@ const QUOTES = {
   certificates: "Treasure isn’t only what you carry home. It’s who you became on the way.",
   recipes: "A crew that eats well sails far.",
   gadgets: "Know your tools before the wind picks up.",
-  contact: "The horizon is wide and there’s room on deck. Come aboard."
+  contact: "The horizon is wide and there’s room on deck. Come aboard.",
+  shorts: "Ask why the mast bends before you ask how tall to build it.",
+  shaketest: "Any ship looks strong in the harbour. The sea is the real test."
 };
 
 const ABOUT = [
@@ -195,6 +197,29 @@ QUOTES.music = "Every ship needs a song to sail by.";
 QUOTES.blogs = "A good captain writes down the voyage, storms included.";
 
 /* EXTRAS: the pages behind the "Extras" button on the home page */
+/* Engineering Shorts page (home button). To add a short: put the video and cover in media/, then copy a block. */
+const SHORTS = {
+  intro: "Engineering Shorts is my Instagram page about the reasons behind civil engineering designs. I take one question at a time, like why a road breaks up or how a bridge stands with no pillar in the river, and answer it in under a minute.",
+  about: [
+    { title: "One question per short", text: "Earthquakes, bridges, hydropower, roads, railways and natural hazards." },
+    { title: "3D animated", text: "You see the forces, water and soil at work instead of reading about them." },
+    { title: "In Nepali, with English subtitles", text: "Many examples come from Nepal: its trail bridges, hydropower, highways and Kathmandu’s buildings." }
+  ],
+  url: "https://www.instagram.com/engineering_shorts_101/", handle: "@engineering_shorts_101",
+  clips: [
+    { title: "How Nepal’s trail bridges work", text: "Cables, towers and anchors carry a whole village across the gorge.", src: "media/short-trail-bridge.mp4", poster: "media/short-trail-bridge.jpg", url: "https://www.instagram.com/reel/DhamO8mI5XT/" },
+    { title: "What is a surge tank?", text: "Where the water goes when a hydropower valve shuts in a hurry.", src: "media/short-surge-tank.mp4", poster: "media/short-surge-tank.jpg", url: "https://www.instagram.com/reel/DhZsBUjoN46/" },
+    { title: "Base isolation", text: "Rubber and steel pads let the ground move while the building sways gently.", src: "media/short-base-isolation.mp4", poster: "media/short-base-isolation.jpg", url: "https://www.instagram.com/reel/DhN1BRioWM2/" }
+  ]
+};
+
+/* Shake Test page (home button). play = the web game, apk = the Android download. */
+const SHAKETEST = {
+  intro: "Shake Test is an earthquake building game I’m developing. Pick the parts, stay inside the budget, then shake your building and see if it stands. There are 100 levels, each built on a real earthquake.",
+  play: "shake-test/play.html", apk: "shake-test/shake-test.apk", apkNote: "Android 7 or newer · 0.2 MB · no ads · works offline",
+  install: ["Tap Download for Android and open the file when it finishes.", "If Android asks, allow your browser to install apps. It asks because the game isn’t on Google Play yet.", "Tap Install, then open Shake Test."]
+};
+
 const EXTRAS = [
   { id: "swimming", title: "Swimming", text: "Strokes, drills and quiet time underwater.", poster: "media/swim-montage.jpg" },
   { id: "music", title: "Music", text: "Keyboard and guitar covers, from sea shanties to rock solos.", poster: "img/music-cover.jpg" },

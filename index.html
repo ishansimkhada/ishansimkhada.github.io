@@ -38,8 +38,6 @@ h2.serif{font-size:clamp(44px,7vw,96px);line-height:1;margin:0}
 .bar nav{display:flex;gap:clamp(16px,4vw,46px)}
 /* HOME — positioned like the Canva page (1366 x 1002) */
 .hero{container-type:inline-size;position:relative;max-width:1366px;margin:0 auto;aspect-ratio:1366/1040;overflow:hidden}
-.b.swim{grid-column:2}
-@media(max-width:760px){.b.swim{grid-column:auto}}
 .hero>*{position:absolute}
 .pill{left:36.2%;top:2.6%;width:27.6%;height:4.2cqw;border:1px solid #fff;border-radius:999px;display:grid;place-items:center;font:italic 1.6cqw "Instrument Sans",sans-serif;color:var(--btn)}
 .name{left:5.1%;top:8.1%;width:89.8%;text-align:center;font-size:11.13cqw;line-height:.94;margin:0}
@@ -251,6 +249,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .entry i{font-style:normal;color:var(--btn);font-size:14px;font-weight:600;white-space:nowrap}
 .entry:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px){.entry{grid-template-columns:1fr;gap:6px}}
+/* engineering shorts + shake test */
+.what{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:36px;border-top:1px solid #2a2a2a;padding-top:22px}
+.what b{display:block;font-size:18px}.what span{color:#a8a8a8;font-size:15px}
+.swim .ig{display:inline-block;margin-top:6px;color:var(--btn);font-size:14px;font-weight:600}
+.play{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:40px}
+.stage{height:min(780px,calc(100svh - 90px));min-height:520px;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;background:#1B2A4A}
+.stage iframe{width:100%;height:100%;border:0;display:block}
+.get h3{font:400 clamp(26px,2.6vw,36px)/1.15 "Gilda Display",Georgia,serif;margin:0 0 14px}
+.get .go2{display:flex;flex-wrap:wrap;gap:12px}
+.get .go2 a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:600;background:var(--btn);color:var(--btnInk)}
+.get .go2 a.alt{background:none;color:#fff;border:1px solid #6b6b6b}.get .go2 a:hover{background:#fff;color:#111}
+.get p{color:#a8a8a8;font-size:14px;margin:12px 0 30px}.get ol{margin:0;padding-left:20px;color:#cfcfcf}.get li{margin-bottom:8px}
+.get .pp{display:inline-block;margin-top:18px;color:#a8a8a8;font-size:14px}
+@media(max-width:860px){.what,.play{grid-template-columns:minmax(0,1fr)}.stage{height:min(680px,calc(100svh - 130px))}}
 /* swimming + project media */
 .swims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:40px}
 .swim{margin:0}
@@ -283,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
    <a class="b" href="#about">About</a><a class="b" href="#work">Work Experiences</a><a class="b" href="#research">Researches</a>
    <a class="b" href="#projects">Projects</a><a class="b" href="#gadgets">Gadget Reviews</a><a class="b" href="#recipes">Recipes by Ishan</a>
    <a class="b" href="#involvements">Involvements</a><a class="b" href="#certifications">Certifications</a><a class="b" href="#contact">Contact</a>
-   <a class="b swim" href="#extras">Extras</a>
+   <a class="b" href="#engineering-shorts">Engineering Shorts</a><a class="b" href="#extras">Extras</a><a class="b" href="#shake-test">Shake Test Game</a>
   </nav>
   <a class="wwm" href="#contact"><span class="arrow"></span>Work with me today</a>
  </div>
@@ -350,6 +362,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section class="view" data-view="swimming" aria-label="Swimming"></section>
 <section class="view" data-view="music" aria-label="Music"></section>
 <section class="view" data-view="blogs" aria-label="Blogs"></section>
+<section class="view" data-view="engineering-shorts" aria-label="Engineering Shorts"></section>
+<section class="view" data-view="shake-test" aria-label="Shake Test game"></section>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate preview">
  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption>
@@ -401,8 +415,8 @@ $("#collab").href="mailto:"+SITE.email;
 
 let lf=null;
 // recipes + gadgets views (same layout as the Canva pages)
-const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN",blogs:"THE CAPTAIN'S LOG"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music",blogs:"Blogs"};
-const VIEWS=["recipes","gadgets","extras","swimming","music","blogs"];
+const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN",blogs:"THE CAPTAIN'S LOG","engineering-shorts":"THE SHIPWRIGHT'S NOTES","shake-test":"STORM TRIALS"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music",blogs:"Blogs","engineering-shorts":"Engineering Shorts","shake-test":"Shake Test"};
+const VIEWS=["recipes","gadgets","extras","swimming","music","blogs","engineering-shorts","shake-test"];
 const sea=()=>{const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};return `<div class="wave vsea" aria-hidden="true" style="--from:#000;--to:#161616"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg><div class="sailer">${boat}</div></div>`};
 const logq=k=>QUOTES[k]?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES[k])}</em></p>`:"";
 for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
@@ -434,6 +448,21 @@ document.querySelector('[data-view=extras]').innerHTML=`<div class="wrap"><div c
  <div class="logbook">${m.posts.map(p=>`<a class="entry" href="${esc(p.url)}" target="_blank" rel="noopener"><time>${esc(p.date)}</time><div><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div><i>Read on Medium ↗</i></a>`).join("")}</div>
  <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">All posts on Medium ↗</a><span>${esc(m.handle)}</span></div>
  </div>${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`}
+// engineering shorts page and shake test page
+const vend=`${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`;
+const vtop=k=>`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL[k]}</span><a class="back" href="#home">← Back to home</a></div><h2>${TITLE[k]}</h2>`;
+{const m=SHORTS;document.querySelector('[data-view=engineering-shorts]').innerHTML=`${vtop("engineering-shorts")}<p class="intro">${esc(m.intro)}</p>${logq("shorts")}
+ <div class="what">${m.about.map(a=>`<div><b>${esc(a.title)}</b><span>${esc(a.text)}</span></div>`).join("")}</div>
+ <div class="swims">${m.clips.map(c=>`<figure class="swim"><video src="${esc(c.src)}" poster="${esc(c.poster)}" aria-label="${esc(c.title)}" controls playsinline preload="none"></video><figcaption><b>${esc(c.title)}</b><span>${esc(c.text)}</span><br><a class="ig" href="${esc(c.url)}" target="_blank" rel="noopener">See it on Instagram ↗</a></figcaption></figure>`).join("")}</div>
+ <div class="follow"><a href="${esc(m.url)}" target="_blank" rel="noopener">Follow Engineering Shorts ↗</a><span>${esc(m.handle)}</span></div>
+ </div>${vend}`}
+{const m=SHAKETEST;document.querySelector('[data-view=shake-test]').innerHTML=`${vtop("shake-test")}<p class="intro">${esc(m.intro)}</p>${logq("shaketest")}
+ <div class="play"><div class="stage" id="stage"></div><div class="get"><h3>Take it with you</h3>
+ <div class="go2"><a href="${esc(m.apk)}" download="shake-test.apk">Download for Android (APK)</a><a class="alt" href="${esc(m.play)}">Play full screen</a></div><p>${esc(m.apkNote)}</p>
+ <h3>Installing the APK</h3><ol>${m.install.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><a class="pp" href="shake-test/privacy.html">Shake Test privacy policy</a></div></div>
+ </div>${vend}`}
+// the game loads only while its page is open, so it never slows the rest of the site or keeps playing sound
+const stage=on=>{const s=$("#stage");if(on===!!s.firstChild)return;if(!on){s.replaceChildren();return}const f=document.createElement("iframe");f.src=SHAKETEST.play;f.title="Shake Test game";f.allow="autoplay; fullscreen";s.append(f)};
 document.querySelectorAll('.view video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
 // project photos
 document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(!p.photos&&!p.video)return;
@@ -462,7 +491,7 @@ $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);const isView=VIEWS.includes(h),solo=SOLO.includes(h);
+function route(){if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);stage(h==="shake-test");const isView=VIEWS.includes(h),solo=SOLO.includes(h);
  document.body.classList.toggle("alt",isView);document.body.classList.toggle("solo",solo);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
  ids.forEach(id=>{document.getElementById(id).style.display=solo?(id===h?"":"none"):(SOLO.includes(id)?"none":"")});
