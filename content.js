@@ -209,7 +209,10 @@ const SHORTS = {
   clips: [
     { title: "How Nepal’s trail bridges work", text: "Cables, towers and anchors carry a whole village across the gorge.", src: "media/short-trail-bridge.mp4", poster: "media/short-trail-bridge.jpg", url: "https://www.instagram.com/reel/DhamO8mI5XT/" },
     { title: "What is a surge tank?", text: "Where the water goes when a hydropower valve shuts in a hurry.", src: "media/short-surge-tank.mp4", poster: "media/short-surge-tank.jpg", url: "https://www.instagram.com/reel/DhZsBUjoN46/" },
-    { title: "Base isolation", text: "Rubber and steel pads let the ground move while the building sways gently.", src: "media/short-base-isolation.mp4", poster: "media/short-base-isolation.jpg", url: "https://www.instagram.com/reel/DhN1BRioWM2/" }
+    { title: "Base isolation", text: "Rubber and steel pads let the ground move while the building sways gently.", src: "media/short-base-isolation.mp4", poster: "media/short-base-isolation.jpg", url: "https://www.instagram.com/reel/DhN1BRioWM2/" },
+    { title: "Why roads get potholes so fast", text: "A small crack, some rain and a lot of wheels.", src: "media/short-potholes.mp4", poster: "media/short-potholes.jpg", url: "https://www.instagram.com/reel/DhZdwd-InJx/" },
+    { title: "The steel ball inside a skyscraper", text: "How a tuned mass damper calms Taipei 101 in a typhoon.", src: "media/short-mass-damper.mp4", poster: "media/short-mass-damper.jpg", url: "https://www.instagram.com/reel/DhPNaKlIKe6/" },
+    { title: "The soft storey problem", text: "Why a building with open shops on the ground floor can fail first in an earthquake.", src: "media/short-soft-storey.mp4", poster: "media/short-soft-storey.jpg", url: "https://www.instagram.com/reel/DhMQNo3I5GI/" }
   ]
 };
 
