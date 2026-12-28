@@ -56,7 +56,7 @@ const LANGUAGES = [
 ];
 QUOTES.languages = "Every new language is another sea you can sail.";
 
-const SOFTWARE = ["AutoCAD", "ETABS", "HEC-RAS", "ArcGIS", "QGIS", "GeoStudio", "DIANA"];
+const SOFTWARE = ["AutoCAD", "ETABS", "HEC-RAS", "ArcGIS", "QGIS", "PTV Vissim", "Blender", "GeoStudio", "DIANA"];
 
 const PUSH = [
   { title: "Studying at Pulchowk", photo: "img/push-pulchowk.jpg", text: "Where engineering stopped being theory and became a way of thinking." },
@@ -78,6 +78,73 @@ const EDUCATION = [
 ];
 
 const PROJECTS = [
+  /* Projects with a "page" block also get their own full page (opened from the card). */
+  { title: "Glacial Lake Outburst Flood Modelling", org: "Portfolio project · HEC-RAS 2D, QGIS, Python", text: "What-if 2D flood models of two of Nepal’s riskiest glacial lakes, Thulagi in Manang and Tsho Rolpa in Rolwaling: how big the flood could be, how fast it reaches the villages below, and which buildings, roads and bridges lie in its path.", tags: ["Flood hazard", "HEC-RAS", "GIS"],
+    photos: [
+      { src: "img/projects/glof-thulagi-flood-maps.jpg", cap: "Thulagi, 20 m breach: maximum depth, velocity and arrival time down to Tal" },
+      { src: "img/projects/glof-thulagi-hydrographs.jpg", cap: "Thulagi: flood peaks for 10, 20 and 30 m breaches, checked against Maskey et al. 2020" },
+      { src: "img/projects/glof-thulagi-exposure.jpg", cap: "Thulagi: buildings by flood hazard class, 20 m breach" }],
+    page: { id: "glof", pill: "STORM WATCH", homeStats: [2, 3], lead: "A glacial lake outburst flood (GLOF) happens when the loose moraine holding back a glacial lake gives way. I built 2D flood models for two lakes to answer three plain questions: how much water comes out, how fast it reaches people, and what is in its way.",
+      stats: [["2", "glacial lakes modelled"], ["17", "flood runs in HEC-RAS 2D"], ["53 min", "until a Thulagi flood reaches Dharapani"], ["48 min", "until a Tsho Rolpa flood reaches Beding"]],
+      parts: [
+        { h: "Thulagi Lake, Manang", text: "Thulagi sits at about 4,040 m and grew from 0.89 km² in 2016 to about 1.02 km² today. If its moraine broke, the water would run 14 km down the Dona Khola to Dharapani, then through the Marsyangdi gorge to Tal. I modelled 10, 20 and 30 m breaches plus a rougher valley, a higher freeboard, a slow breach and a larger lake.",
+          table: { head: ["", "10 m breach", "20 m breach", "30 m breach"], rows: [["Peak leaving the lake", "2,046 m³/s", "5,492 m³/s", "9,726 m³/s"], ["Reaches Dharapani", "77 min", "53 min", "42 min"], ["Peak at Tal, 21 km away", "1,667 m³/s", "4,924 m³/s", "8,815 m³/s"], ["Buildings flooded (of 342 mapped)", "86", "162", "177"]] },
+          figs: [0, 1, 2] },
+        { h: "Tsho Rolpa, Rolwaling", text: "Tsho Rolpa is ranked among Nepal’s most dangerous glacial lakes and holds about 86 million m³ of water (2009 survey). The model runs 46 km down the Rolwaling and Tamakoshi valleys to just below Singati, on 17,014 cells. I ran eight scenarios, then tested the method on the real 1985 Dig Tsho flood before trusting it.",
+          table: { head: ["", "10 m breach", "20 m breach", "30 m breach"], rows: [["Peak leaving the lake", "2,546 m³/s", "7,047 m³/s", "12,566 m³/s"], ["Reaches Beding", "71 min", "48 min", "38 min"], ["Reaches Singati", "181 min", "136 min", "114 min"], ["Buildings flooded (of 1,001 mapped)", "198", "402", "529"]] },
+          list: ["The 48 minutes to Beding for a 20 m breach matches ICIMOD’s published 47 minutes.", "On the 1985 Dig Tsho flood, nothing tuned, the model came within 5 % of the published peak estimate 7 km downstream and inside the published 30 to 60 minute travel time.", "Satellite images show the lake growing from 1.58 km² in 2017 to 1.65 km² in 2026."] },
+        { h: "How I built it", list: ["Breach floods from the Froehlich (2008) equations for 10, 20 and 30 m breaches.", "Terrain from the Copernicus 30 m elevation model, with the river channel and false radar pits repaired.", "2D unsteady flow in HEC-RAS, with roughness, time step and breach speed tested for sensitivity.", "Buildings, roads and bridges from OpenStreetMap, overlaid in QGIS and Python."] },
+        { h: "Honest limits", text: "These are what-if hazard studies for planning, not forecasts that a lake will fail. The 30 m satellite terrain is coarse for gorges a few tens of metres wide, and the models carry clear water, not debris. Breach models based on moraine erosion give larger Tsho Rolpa floods than the ones shown here." }
+      ],
+      tools: ["HEC-RAS 7.0", "QGIS", "Google Earth Engine", "Python", "Copernicus GLO-30", "OpenStreetMap"] } },
+
+  { title: "Four-Storey House Design, Kathmandu", org: "Architectural design · Blender, CAD drawings", text: "Plans, elevations, sections, interiors and a 3D walk-through for a real house on a 2,098 sq ft Kathmandu plot: two rental floors below, two family floors above, and the top floor arranged to catch the sun past the tall building on the south.", tags: ["Architecture", "Interior design", "3D modelling"],
+    photos: [
+      { src: "img/projects/house-overview.jpg", cap: "Ground floor cut open: rental rooms, parking and the stair" },
+      { src: "img/projects/house-top-living.jpg", cap: "Top floor living room" },
+      { src: "img/projects/house-dwg-ground-plan.png", cap: "Ground floor plan (sheet A-02)" },
+      { src: "img/projects/house-dwg-north-elevation.png", cap: "North elevation, road side (sheet A-07)" }],
+    video: { src: "media/house-tour.mp4", poster: "media/house-tour.jpg", caption: "3D walk-through of the house, floor by floor" },
+    page: { id: "house", pill: "THE SHIPWRIGHT’S PLANS", lead: "A design for a real four-storey house, from the site plan to the cushions. I followed the owner’s brief and planned layout, then worked out the floors, drew the full sheet set and built the whole house in 3D in Blender, inside and out.",
+      stats: [["2,098 sq ft", "plot (195 m²)"], ["4,063 sq ft", "built over four floors"], ["18", "drawing sheets"], ["45 ft", "to the high roof"]],
+      parts: [
+        { h: "The brief", list: ["Ground floor: rental, three lockable rooms, a kitchen and covered car parking.", "First floor: rental, four lockable rooms and a kitchen, for separate tenants.", "Second floor: family bedrooms, with a large bath and tub.", "Top floor: full living room, kitchen with dining, a puja and bhajan room, and a sun terrace.", "About 5 ft clear on every side, and as much sun as possible past the 42 ft building on the south."] },
+        { h: "Drawings", text: "Site plan, four floor plans, roof plan, four elevations, two sections, door and window schedules and elevations for each floor. Section A-A is drawn with the winter sun angle to check light reaches the top floor.", figs: [2, 4, 3, 5], pdf: { href: "docs/house-drawings.pdf", label: "Open all 18 sheets (PDF)" } },
+        { h: "3D walk-through", video: true },
+        { h: "Interiors", text: "The rental floors are kept plain and easy to maintain. The family floors get warmer materials, marble, timber slats, brass fittings and layered lighting.", figs: [1, 6, 7, 8, 0, 9] },
+        { h: "Before it gets built", text: "These are concept drawings. Structure, soil, services and municipal approval need a licensed engineer or architect, and bylaws can ask for wider setbacks on buildings above 10 m." }
+      ],
+      extra: [
+        { src: "img/projects/house-dwg-top-plan.png", cap: "Top floor plan (sheet A-05)" },
+        { src: "img/projects/house-dwg-section-sun.png", cap: "Section A-A with the winter sun (sheet A-11)" },
+        { src: "img/projects/house-top-kitchen-dining.jpg", cap: "Top floor kitchen and dining" },
+        { src: "img/projects/house-puja-bhajan.jpg", cap: "Puja and bhajan room" },
+        { src: "img/projects/house-bath.jpg", cap: "Second floor bath with tub" },
+        { src: "img/projects/house-road-gates.jpg", cap: "Road, gates and parking" }],
+      tools: ["Blender", "CAD drawings (DXF)", "Python"] } },
+
+  { title: "Satdobato Chowk Traffic Microsimulation", org: "Transportation project · PTV Vissim", text: "A calibrated microsimulation of one of Lalitpur’s busiest junctions, built from OpenStreetMap and published traffic counts. It matches the field counts on 11 of 14 turning movements and shows the Godawari approach as the place the junction jams.", tags: ["Traffic engineering", "Vissim", "Calibration"],
+    photos: [{ src: "img/projects/satdobato-3d-replay.jpg", cap: "3D replay of one simulated morning-peak run in Vissim" }],
+    page: { id: "satdobato", pill: "CHARTING THE CROSSROADS", lead: "Satdobato Chowk, where the Ring Road meets the Lagankhel and Godawari roads, has more published traffic data than any other junction in the Valley. That let me build a Vissim model on one set of counts and check it on a second, independent set.",
+      stats: [["11 of 14", "turning movements match the counts"], ["91 %", "of flows by vehicle type match"], ["102 s", "mean delay per vehicle (LOS F)"], ["68 %", "of vehicles are motorcycles"]],
+      link: { href: "projects/satdobato-3d/index.html", label: "Watch the 3D replay of a simulated morning peak" },
+      parts: [
+        { h: "How the model was built", figs: [0], list: ["Road geometry traced from OpenStreetMap, about 400 m on each approach, left-hand traffic, with the Ring Road’s main and service lanes.", "14 turning movements split into motorcycles, cars, microbuses and trucks, from Gautam et al. (2025).", "The 330 s four-phase police signal plan, with free left turns that give way where they merge.", "Driver behaviour from published Kathmandu calibration, plus settings that let motorcycles filter through gaps."] },
+        { h: "What it shows", table: { head: ["", "Calibration counts", "Independent check"], rows: [["Movements with GEH under 5", "11 of 14", "11 of 14"], ["Flows by vehicle type with GEH under 5", "91 %", "89 %"], ["Mean delay per vehicle", "102 s", "106 s"]] }, text: "GEH is the standard test of whether simulated counts match observed ones; under 5 counts as a match. The three movements that miss all leave the Godawari road, which the model passes at about two thirds of the counted flow." },
+        { h: "Honest limits", text: "The Student licence stops each run at 600 s, so queues never grow to their full peak-hour length and are reported as a check, not proof. Which signal phase serves which road is my assumption from the volumes. The next step is to time the real Godawari green and lane use on site." }
+      ],
+      tools: ["PTV Vissim", "Python", "OpenStreetMap"] } },
+
+  { title: "Seismic Retrofit Design of a Kathmandu Condominium", org: "Structural design project · ETABS, Python, NBC 105:2025", text: "A check of a real Kathmandu condominium against Nepal’s 2025 seismic code, followed by the design of two ways to strengthen it. Python drove ETABS for every model, so each change reran in minutes.", tags: ["Structural design", "Earthquake engineering", "ETABS"],
+    page: { id: "retrofit", pill: "STRENGTHENING THE HULL", homeStats: [2, 3], homePanel: ["6.07 %", "storey drift before the retrofit, against a 2.5 % limit in NBC 105:2025"], lead: "The building is a real condominium studied by Malla et al. (2019). I modelled it in ETABS from that published data, checked it against NBC 105:2025, found it far too flexible, and designed two retrofit schemes that bring it within the code.",
+      stats: [["6.07 %", "storey drift before the retrofit"], ["2.5 %", "drift limit in NBC 105:2025"], ["5", "retrofit options screened"], ["NPR 9.57 M", "indicative cost of the chosen scheme"]],
+      parts: [
+        { h: "What I did", list: ["Built the existing building in ETABS from published data, with cracked concrete and the code’s seismic loads.", "Screened five retrofit options, then took two through two rounds of design: A4 with new concrete walls and C4 with steel braces.", "Both pass every drift and member check. A4 comes out about 20 % cheaper than the braces.", "Sized the new members: 757 × 757 mm jacketed columns with twenty 32 mm bars, and 250 mm walls with 12 mm bars at 150 mm vertical and 175 mm horizontal on both faces."] },
+        { h: "What came out of it", list: ["A CAD sheet with plans and elevations of both schemes and 1:10 reinforcement details.", "3D models of the building with each retrofit.", "A narrated 22-minute explainer of every step, input and result.", "An Excel data register and the Python scripts that build and run the ETABS models."] },
+        { h: "Honest limits", text: "The full drawings of the building aren’t public, so the frame is simplified to a regular grid, and the model is more flexible than the building’s measured period suggests (1.33 s against 0.588 s). The reinforcement is preliminary: anchorage, laps and the new footings still need detailing. This is a student design study, not for construction." }
+      ],
+      tools: ["ETABS", "Python", "NBC 105:2025", "AutoCAD (DXF)"] } },
+
   { title: "Floating Wetland System", org: "SENSE Nepal", text: "Design and construction of an artificial floating wetland for water treatment and biodiversity enhancement. Developed without concrete or plastic materials while maintaining buoyancy, using a community-engaged, nature-based approach.", tags: ["Water treatment", "Biodiversity", "Sustainable design"],
     photos: ["img/projects/ftw-on-lake.jpg", "img/projects/ftw-bamboo-build.jpg", "img/projects/ftw-bamboo-frame.jpg", "img/projects/ftw-plants.jpg"],
     video: { src: "media/taudaha-wetland.mp4", poster: "media/taudaha-wetland.jpg", caption: "Floating treatment wetland at Taudaha, built with the community" } },
@@ -266,3 +333,39 @@ const MEDIA = {
   recipes: { intro: "Cooking and baking are how I unwind. Here are a few glimpses of what I have been making, straight from my TikTok.", url: "https://www.tiktok.com/@ishaanchamp101", where: "TikTok", handle: "@ishaanchamp101", items: ["Glimpse 01", "Glimpse 02", "Glimpse 03"] },
   gadgets: { intro: "Short, honest takes on the gadgets I use and try out, straight from my Instagram.", url: "https://www.instagram.com/ishaanchamp102/", where: "Instagram", handle: "@ishaanchamp102", items: ["Review 01", "Review 02", "Review 03"] }
 };
+
+
+/* HOME PAGE LAYOUT
+   "harbour" is the current design. "deck" is the earlier card layout.
+   Add ?home=deck to the address to look at the other one without changing this file. */
+const HOME_LAYOUT = "harbour";
+/* The three pictures on the Projects glimpse in the "deck" layout. */
+const HOME_PROJECT_PHOTOS = ["img/projects/house-top-living.jpg", "img/projects/ftw-on-lake.jpg", "img/projects/glof-thulagi-flood-maps.jpg"];
+/* Home page text. "groups" lists which pages appear in each box of "Everything on this site". */
+const HOME = {
+  intro: "Final-year civil engineering student at Pulchowk Campus, IOE. I model floods, design buildings and study traffic, and I have a site engineer placement with Fujita Corporation from 2028.",
+  featuredTitle: "What I’ve built",
+  featuredNote: "Four recent projects, each with its own page that explains the problem, what I did and what came out of it, in plain words.",
+  groups: [
+    { title: "My engineering", note: "Projects, studies, jobs and training.", items: ["projects", "research", "work", "certifications"] },
+    { title: "Things I make", note: "Videos, a game and writing, for engineers and everyone else.", items: ["engineering-shorts", "shake-test", "blogs"] },
+    { title: "Off duty", note: "The rest of me.", items: ["about", "involvements", "extras", "recipes", "gadgets"] }
+  ]
+};
+/* One line under each page's name on the home page. */
+const GLIMPSE = {
+  about: "Who I am, the languages I speak, and how I spend my time off.",
+  projects: "Hands-on work, from flood models to floating wetlands.",
+  research: "Papers and studies I’m writing or have written.",
+  work: "Where I’ve taught, and where I’m headed.",
+  involvements: "The clubs, fellowships and teams I’ve been part of.",
+  certifications: "Courses and trainings, with the certificates to show for them.",
+  "engineering-shorts": "One-minute 3D explainers on why things are built the way they are.",
+  "shake-test": "My earthquake building game: build, shake, see if it stands.",
+  extras: "Swimming, music and my blogs.",
+  blogs: "What I write on Medium about student life and Nepal.",
+  recipes: "What I’ve been cooking and baking lately.",
+  gadgets: "Honest takes on the tech I use.",
+  contact: "Get in touch for work, research or a chat."
+};
+QUOTES.explore = "Every port on this chart has a story. Pick one and set sail.";

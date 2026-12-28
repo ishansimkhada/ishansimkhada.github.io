@@ -1,0 +1,121 @@
+{
+ "movements": [
+  {
+   "name": "Ekantakuna (SL) -> Gwarko (SL)",
+   "obs": 440,
+   "sim": 427.0,
+   "geh": 0.62
+  },
+  {
+   "name": "Ekantakuna (SL) -> Lagankhel",
+   "obs": 24,
+   "sim": 13.0,
+   "geh": 2.56
+  },
+  {
+   "name": "Ekantakuna (ML) -> Gwarko (ML)",
+   "obs": 1316,
+   "sim": 1271.0,
+   "geh": 1.25
+  },
+  {
+   "name": "Ekantakuna (ML) -> Godawari",
+   "obs": 496,
+   "sim": 506.0,
+   "geh": 0.45
+  },
+  {
+   "name": "Lagankhel -> Gwarko (SL)",
+   "obs": 176,
+   "sim": 146.0,
+   "geh": 2.36
+  },
+  {
+   "name": "Lagankhel -> Godawari",
+   "obs": 440,
+   "sim": 386.0,
+   "geh": 2.66
+  },
+  {
+   "name": "Lagankhel -> Ekantakuna",
+   "obs": 52,
+   "sim": 45.0,
+   "geh": 1.01
+  },
+  {
+   "name": "Gwarko (SL) -> Ekantakuna (SL)",
+   "obs": 432,
+   "sim": 371.0,
+   "geh": 3.04
+  },
+  {
+   "name": "Gwarko (SL) -> Godawari",
+   "obs": 520,
+   "sim": 470.0,
+   "geh": 2.25
+  },
+  {
+   "name": "Gwarko (ML) -> Ekantakuna (ML)",
+   "obs": 1300,
+   "sim": 1288.0,
+   "geh": 0.33
+  },
+  {
+   "name": "Gwarko (ML) -> Lagankhel",
+   "obs": 400,
+   "sim": 374.0,
+   "geh": 1.32
+  },
+  {
+   "name": "Godawari -> Gwarko",
+   "obs": 804,
+   "sim": 565.0,
+   "geh": 9.14
+  },
+  {
+   "name": "Godawari -> Lagankhel",
+   "obs": 1416,
+   "sim": 987.0,
+   "geh": 12.38
+  },
+  {
+   "name": "Godawari -> Ekantakuna",
+   "obs": 908,
+   "sim": 597.0,
+   "geh": 11.34
+  }
+ ],
+ "queues": [
+  {
+   "leg": "Ekantakuna",
+   "sim_mean": 67,
+   "sim_max": 200,
+   "obs_avg": 179.0,
+   "obs_95": 538
+  },
+  {
+   "leg": "Gwarko",
+   "sim_mean": 55,
+   "sim_max": 146,
+   "obs_avg": 216.0,
+   "obs_95": 670
+  },
+  {
+   "leg": "Lagankhel",
+   "sim_mean": 37,
+   "sim_max": 80,
+   "obs_avg": 296.5,
+   "obs_95": 577
+  },
+  {
+   "leg": "Godawari",
+   "sim_mean": 122,
+   "sim_max": 205,
+   "obs_avg": 389.0,
+   "obs_95": 682
+  }
+ ],
+ "validation": {
+  "ok": 11
+ }
+}

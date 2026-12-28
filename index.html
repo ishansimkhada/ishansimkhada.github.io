@@ -277,6 +277,117 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .pph:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pvid{margin:12px 0 0}.pvid video{width:100%;max-height:320px;background:#000;display:block}
 .pvid figcaption{font-size:13px;opacity:.85;margin-top:6px}
+
+/* ---- Home: glimpses in place of the small buttons. Layouts: harbour (default) and deck (HOME_LAYOUT in content.js) ---- */
+.hslot{left:37.4%;top:59%;width:58%;height:23%}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2cqw;border-top:1px solid #2a2a2a;padding-top:1.6cqw}
+.hstats a{text-decoration:none;display:block}.hstats b{display:block;font:400 4.4cqw/1 "Gilda Display",serif;color:var(--btn)}
+.hstats span{display:block;color:#a8a8a8;font-size:1.1cqw;margin-top:.6cqw}.hstats a:hover b{color:#fff}
+@media(max-width:760px){.hslot{width:100%;height:auto;margin-top:22px}
+ .hstats{grid-template-columns:repeat(2,1fr);gap:16px;padding-top:16px}.hstats b{font-size:40px}.hstats span{font-size:13px;margin-top:4px}
+}
+.explore{padding-top:clamp(20px,2.4vw,36px)}.explore .kicker:after{border-color:var(--btn)}.explore h2{margin-top:22px}
+.gcount{font:400 clamp(30px,3vw,44px)/1 "Gilda Display",serif;color:var(--btn)}.gcount small{font:500 13px "Instrument Sans",sans-serif;color:#9a9a9a;margin-left:8px}
+.gline{color:#a8a8a8;font-size:14.5px;margin:6px 0 0}
+.gitems{list-style:none;margin:12px 0 0;padding:0;font-size:14px;color:#d8d8d8}.gitems li{padding:6px 0;border-top:1px solid #222}
+.gopen{display:inline-block;margin-top:14px;color:var(--btn);font-weight:600;font-size:14px}
+.gimgs{display:flex;gap:6px}.gimgs img{flex:1 1 0;min-width:0;object-fit:cover;background:#1a1a1a}
+/* deck: bento of cards */
+.deck{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(30px,4vw,56px)}
+.gcard{display:flex;flex-direction:column;text-decoration:none;background:#111;border:1px solid #2a2a2a;border-radius:18px;padding:clamp(16px,1.6vw,22px);grid-column:span 2;transition:border-color .2s,transform .2s}
+.gcard:hover{border-color:var(--btn);transform:translateY(-2px)}
+.gcard h3{font:500 clamp(19px,1.7vw,24px)/1.2 "Instrument Sans",sans-serif;margin:0 0 2px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gcard .gimgs{margin-top:16px;height:clamp(90px,9vw,130px)}.gcard .gimgs img{border-radius:10px}
+.gcard.big{grid-column:span 4;grid-row:span 2}.gcard.big .gimgs{height:auto;flex:1;min-height:220px;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.gcard.big .gimgs img{width:100%;height:100%}.gcard.big .gimgs img:first-child{grid-row:span 2}
+.gcard.tall{grid-row:span 2}.gcard.tall .gimgs{height:auto;flex:1;min-height:200px}.gcard.tall .gimgs img{aspect-ratio:9/16;height:100%}
+.gcard.half{grid-column:span 3}
+.gcard.gcert .gimgs img{object-fit:contain;background:#f2f2f2;padding:6px}
+.gcard.green{background:var(--green);border-color:var(--green)}.gcard.green .gline,.gcard.green .gitems{color:#e3ece4}.gcard.green .gitems li{border-color:rgba(255,255,255,.18)}
+.gcard.ivory{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}.gcard.ivory .gline,.gcard.ivory .gitems{color:#3a3a3a}.gcard.ivory .gitems li{border-color:#d6cfbd}.gcard.ivory .gopen,.gcard.ivory .gcount{color:var(--green)}
+@media(max-width:980px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard,.gcard.half{grid-column:span 1}.gcard.big{grid-column:span 2;grid-row:auto}.gcard.tall{grid-row:auto}.gcard.tall .gimgs{min-height:0;height:clamp(140px,30vw,220px)}}
+@media(max-width:560px){.deck{grid-template-columns:1fr}.gcard.big{grid-column:auto}.gcard.big .gimgs{min-height:200px}}
+/* harbour: plain-spoken intro, selected work, then a directory of every page */
+.hintro p{font-size:1.6cqw;line-height:1.45;margin:0;color:#ededed;max-width:42cqw}
+.hintro .acts{display:flex;gap:1.2cqw;margin-top:2cqw;flex-wrap:wrap}
+.hintro .acts a{display:inline-flex;align-items:center;height:3.6cqw;padding:0 2.2cqw;border-radius:999px;font-weight:600;font-size:1.2cqw;text-decoration:none;background:var(--btn);color:var(--btnInk)}
+.hintro .acts a.o{background:none;color:#fff;border:1px solid #6b6b6b}.hintro .acts a:hover{background:#fff;color:#111}
+@media(max-width:760px){.hintro p{font-size:17px;max-width:none}.hintro .acts{justify-content:center;gap:10px;margin-top:18px}.hintro .acts a{height:48px;padding:0 22px;font-size:15px}}
+.hb-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:end}
+.hb-head p{color:#bdbdbd;font-size:clamp(15.5px,1.3vw,18px);margin:0;max-width:52ch}
+.feat{margin-top:clamp(30px,4vw,56px);display:grid;gap:clamp(44px,5.5vw,80px)}
+.frow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;text-decoration:none}
+.frow:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.frow:nth-child(even) .fpic{order:2}
+.fpic{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1a1a}
+.fpic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fpic.chart img{object-fit:contain;background:#fff;padding:8px}
+.frow:hover .fpic img{transform:scale(1.03)}
+.fpic.type{background:var(--green);display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,44px)}
+.fpic.type b{font:400 clamp(54px,7vw,104px)/1 "Gilda Display",serif;color:var(--btn)}.fpic.type span{color:#e3ece4;font-size:clamp(14px,1.2vw,17px);margin-top:12px;max-width:30ch}
+.fno{position:absolute;left:0;top:0;background:#000;color:var(--btn);font:400 18px "Gilda Display",serif;padding:8px 14px}
+.ftx .org{color:var(--tan);font-size:14px;font-weight:500}
+.ftx h3{font:400 clamp(30px,3.2vw,46px)/1.08 "Gilda Display",serif;margin:8px 0 14px}
+.ftx p{color:#d4d4d4;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.55;margin:0}
+.ffacts{display:flex;gap:clamp(18px,3vw,40px);margin-top:20px;padding-top:16px;border-top:1px solid #2a2a2a}
+.ffacts b{display:block;font:400 clamp(26px,2.4vw,34px)/1 "Gilda Display",serif;color:var(--btn)}.ffacts span{display:block;color:#a8a8a8;font-size:13.5px;margin-top:6px;max-width:22ch}
+.fgo{display:inline-block;margin-top:20px;font-weight:600;border-bottom:1.5px solid var(--btn);padding-bottom:3px}.frow:hover .fgo{color:var(--btn)}
+.fall{display:flex;justify-content:flex-end;margin-top:clamp(28px,3vw,44px)}.fall a{font-weight:600;text-decoration:none;font-size:clamp(16px,1.4vw,19px);display:inline-flex;gap:10px;align-items:center}.fall a:hover{color:var(--btn)}
+@media(max-width:860px){.hb-head,.frow,.frow:nth-child(even){grid-template-columns:1fr}.frow:nth-child(even) .fpic{order:0}}
+.dir{margin-top:clamp(60px,7vw,110px)}
+.dir>h2{margin-bottom:8px}
+.dgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(26px,3vw,44px);align-items:start}
+.dgroup{padding:clamp(20px,2.2vw,30px)}
+.dgroup.paper{background:#fff;color:var(--ink)}.dgroup.sea{background:var(--green)}.dgroup.night{background:#111;border:1px solid #2a2a2a}
+.dgroup h3{font:400 clamp(26px,2.4vw,34px)/1.1 "Gilda Display",serif;margin:0}
+.dgroup>p{margin:6px 0 10px;font-size:14.5px;opacity:.75}
+.ditem{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-top:1.5px solid currentColor;text-decoration:none;position:relative}
+.ditem:last-child{border-bottom:1.5px solid currentColor}
+.ditem b{display:flex;justify-content:space-between;gap:8px;font-size:17px;font-weight:600}
+.ditem b i{font-style:normal;font-weight:500;font-size:13px;opacity:.65;white-space:nowrap}
+.ditem span{display:block;font-size:14px;line-height:1.45;opacity:.82;margin-top:3px}
+.ditem em{display:block;font-size:13.5px;margin-top:6px;opacity:.9}
+.ditem:hover b{text-decoration:underline;text-underline-offset:4px}
+.thumb{width:76px;height:64px;position:relative}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.dgroup.paper .thumb img{box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.thumb.round img{border-radius:50%;transform:none;border-width:2px}
+.thumb.fan img{width:46px;height:58px;object-fit:contain;background:#f4f4f4;padding:2px;border-width:2px}
+.thumb.fan img:nth-child(1){left:0;transform:rotate(-10deg)}.thumb.fan img:nth-child(2){left:15px;transform:rotate(-1deg)}.thumb.fan img:nth-child(3){left:30px;transform:rotate(8deg)}
+.thumb.film{background:#111;padding:8px 3px;display:flex;gap:3px;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.4px),radial-gradient(circle,#fff 1.2px,transparent 1.4px);background-size:8px 8px;background-position:0 1px,0 calc(100% - 1px);background-repeat:repeat-x}
+.thumb.film img{position:static;width:auto;flex:1;min-width:0;height:48px;border:0;box-shadow:none;transform:none}
+.thumb.bricks{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.thumb.bricks i{display:block;height:13px;background:var(--btn);border:1.5px solid #111;margin-top:-1.5px}
+.thumb.bricks i:nth-child(1){width:26px}.thumb.bricks i:nth-child(2){width:38px}.thumb.bricks i:nth-child(3){width:50px}.thumb.bricks i:nth-child(4){width:62px;background:#7a4e28}
+.ditem:hover .thumb.bricks{animation:wobble .6s ease-in-out 2}
+@keyframes wobble{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.ditem:hover .thumb.bricks{animation:none}}
+.thumb.word{display:grid;place-items:center;border:1.5px solid currentColor;font:400 30px "Gilda Display",serif}
+@media(max-width:980px){.dgroups{grid-template-columns:1fr 1fr}.dgroup.night{grid-column:1/-1}}
+@media(max-width:620px){.dgroups{grid-template-columns:1fr}.ditem{grid-template-columns:64px minmax(0,1fr)}.thumb{width:64px;height:56px}}
+body.hb .wwm{display:none}
+/* preview switcher (only on preview copies, or with ?home= in the address) */
+.hpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;background:rgba(17,17,17,.94);border:1px solid #3a3a3a;border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hpick span{color:#a8a8a8;margin-right:4px;white-space:nowrap}.hpick button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#fff;font-weight:600}
+body.alt .hpick,body.solo .hpick{display:none}
+.hpick button[aria-pressed=true]{background:var(--btn);color:#111}.hpick button:focus-visible{outline:2px solid var(--btn)}
+/* project pages */
+.pcard .more{display:inline-block;margin-top:16px;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid var(--tan);padding-bottom:2px;align-self:flex-start}.pcard .more:hover{color:var(--tan)}
+.plead{font-size:clamp(17px,1.5vw,21px);line-height:1.55;max-width:66ch;margin:22px 0 0;color:#e6e6e6}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);margin-top:clamp(30px,4vw,50px);border-top:1px solid #2a2a2a;padding-top:22px}
+.pstats b{display:block;font:400 clamp(30px,3.4vw,50px)/1 "Gilda Display",serif;color:var(--btn)}.pstats span{display:block;color:#a8a8a8;font-size:14px;margin-top:8px}
+.pjump{display:inline-flex;margin-top:30px;min-height:52px;align-items:center;padding:0 26px;border-radius:999px;background:var(--btn);color:var(--btnInk);font-weight:600;text-decoration:none}.pjump:hover{background:#fff}
+.ppart{margin-top:clamp(44px,5vw,70px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,60px);border-top:2px solid #fff;padding-top:22px;position:relative}
+.ppart:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:#fff}
+.ppart h3{font:400 clamp(26px,2.6vw,38px)/1.1 "Gilda Display",serif;margin:0}
+.ppart p{margin:0 0 14px;color:#d6d6d6;max-width:70ch}.ppart ul{margin:0 0 14px;padding-left:20px;color:#d6d6d6;max-width:70ch}.ppart li{margin-bottom:8px}
+.ptable{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:15px}.ptable th,.ptable td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #2a2a2a;vertical-align:top}
+.ptable th{color:var(--btn);font-weight:600;font-size:13px;letter-spacing:.02em}.ptable td:first-child{color:#a8a8a8}
+.pscroll{overflow-x:auto}
+.pfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}.pfigs .pph{height:auto;aspect-ratio:16/10;flex:none}.pfigs .pph.dwg img{padding:6px}
+.pfigs figcaption{font-size:13px;color:#a8a8a8;margin-top:6px}.pfigs figure{margin:0}
+.ptour video{width:100%;max-height:560px;background:#000;border:1px solid #2a2a2a;border-radius:14px;display:block}.ptour figcaption{font-size:13px;color:#a8a8a8;margin-top:8px}
+.ptools{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(40px,5vw,60px)}.ptools span{border:1px solid #3a3a3a;border-radius:999px;padding:5px 14px;font-size:13px;color:#cfcfcf}
+.ppdf{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #6b6b6b;text-decoration:none;font-weight:600;font-size:14.5px;margin-top:14px}.ppdf:hover{border-color:var(--btn);color:var(--btn)}
+@media(max-width:760px){.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}.ppart{grid-template-columns:1fr}.pfigs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -291,15 +402,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="photo"><img id="heroPhoto" alt="Ishan Simkhada"></div>
   <div class="fields" id="fields"></div>
   <p class="short" id="short"></p>
-  <nav class="grid" aria-label="Sections">
-   <a class="b" href="#about">About</a><a class="b" href="#work">Work Experiences</a><a class="b" href="#research">Researches</a>
-   <a class="b" href="#projects">Projects</a><a class="b" href="#gadgets">Gadget Reviews</a><a class="b" href="#recipes">Recipes by Ishan</a>
-   <a class="b" href="#involvements">Involvements</a><a class="b" href="#certifications">Certifications</a><a class="b" href="#contact">Contact</a>
-   <a class="b" href="#engineering-shorts">Engineering Shorts</a><a class="b" href="#extras">Extras</a><a class="b" href="#shake-test">Shake Test Game</a>
-  </nav>
+  <div class="hslot" id="hslot"></div>
   <a class="wwm" href="#contact"><span class="arrow"></span>Work with me today</a>
  </div>
 </section>
+
+<section class="sec explore" id="explore" aria-label="Pages on this site"><div class="wrap">
+ <div class="kicker">Ports of call</div>
+ <h2 class="serif">Set Course</h2><p class="quote" data-q="explore"></p>
+ <div id="glimpses"></div>
+</div></section>
 
 <section class="sec edu" id="education"><div class="wrap">
  <div class="kicker">My Qualifications</div>
@@ -390,7 +502,7 @@ $("#langList").innerHTML=LANGUAGES.map(l=>`<div class="lang" style="--p:${Math.m
 const ll=$("#langList");
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ll.classList.add("go");io.disconnect()}},{threshold:.3});io.observe(ll)}else ll.classList.add("go");
 // waves between sections that change colour; a little ship sails the first one
-const C={home:"#000",education:"#255d2f",about:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",certifications:"#fff",contact:"#000"};
+const C={home:"#000",explore:"#000",education:"#255d2f",about:"#000",involvements:"#fff",work:"#255d2f",projects:"#000",research:"#000",push:"#000",certifications:"#fff",contact:"#000"};
 const ids=Object.keys(C);
 const SOLO=["work","research","projects","involvements","certifications"];
 const wavePath=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};
@@ -418,6 +530,17 @@ let lf=null;
 const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN",blogs:"THE CAPTAIN'S LOG","engineering-shorts":"THE SHIPWRIGHT'S NOTES","shake-test":"STORM TRIALS"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music",blogs:"Blogs","engineering-shorts":"Engineering Shorts","shake-test":"Shake Test"};
 const VIEWS=["recipes","gadgets","extras","swimming","music","blogs","engineering-shorts","shake-test"];
 const sea=()=>{const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};return `<div class="wave vsea" aria-hidden="true" style="--from:#000;--to:#161616"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg><div class="sailer">${boat}</div></div>`};
+// full project pages, one per project that has a "page" block in content.js
+const pfig=(x,i)=>`<figure><button class="pph${/\.(svg|png)$/.test(x.src)&&/dwg/.test(x.src)?" dwg":""}" data-src="${esc(x.src)}" data-cap="${esc(x.cap||"")}" aria-label="Enlarge: ${esc(x.cap||"")}"><img src="${esc(x.src)}" alt="${esc(x.cap||"")}" loading="lazy"></button>${x.cap?`<figcaption>${esc(x.cap)}</figcaption>`:""}</figure>`;
+PROJECTS.filter(p=>p.page).forEach(p=>{const g=p.page,k="project-"+g.id;VIEWS.push(k);LABEL[k]=g.pill||"FROM THE SHIPYARD";TITLE[k]=p.title;
+ const pool=[...(p.photos||[]),...(g.extra||[])].map(x=>typeof x==="string"?{src:x,cap:""}:x);
+ const part=q=>`<section class="ppart"><h3>${esc(q.h)}</h3><div>${q.text?`<p>${esc(q.text)}</p>`:""}${q.list?`<ul>${q.list.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${q.table?`<div class="pscroll"><table class="ptable"><thead><tr>${q.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${q.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}${q.video&&p.video?`<figure class="ptour"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster)}" controls playsinline preload="none"></video><figcaption>${esc(p.video.caption)}</figcaption></figure>`:""}${q.figs?`<div class="pfigs">${q.figs.map(i=>pool[i]).filter(Boolean).map(pfig).join("")}</div>`:""}${q.pdf?`<a class="ppdf" href="${esc(q.pdf.href)}" target="_blank" rel="noopener">${esc(q.pdf.label)} ↗</a>`:""}</div></section>`;
+ const v=document.createElement("section");v.className="view";v.dataset.view=k;v.setAttribute("aria-label",p.title);
+ v.innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${esc(LABEL[k])}</span><a class="back" href="#projects">← Back to projects</a></div><h2>${esc(p.title)}</h2><p class="intro">${esc(p.org)}</p><p class="plead">${esc(g.lead)}</p>
+ <div class="pstats">${(g.stats||[]).map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>${g.link?`<a class="pjump" href="${esc(g.link.href)}" target="_blank" rel="noopener">${esc(g.link.label)} ↗</a>`:""}
+ ${(g.parts||[]).map(part).join("")}<div class="ptools">${(g.tools||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>
+ ${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`;
+ document.getElementById("lb").before(v)});
 const logq=k=>QUOTES[k]?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES[k])}</em></p>`:"";
 for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
  document.querySelector(`[data-view=${k}]`).innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL[k]}</span><a class="back" href="#home">← Back to home</a></div>
@@ -470,6 +593,61 @@ document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECT
  const vid=p.video?`<figure class="pvid"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster)}" controls playsinline preload="none"></video><figcaption>${esc(p.video.caption)}</figcaption></figure>`:"";
  card.querySelector('.chips').insertAdjacentHTML('beforebegin',`<div class="pphotos">${ph}</div>${vid}`)});
 document.addEventListener('click',e=>{const b=e.target.closest('.pph');if(!b)return;lf=document.activeElement;$("#lbImg").src=b.dataset.src;$("#lbImg").alt=b.dataset.cap||"";$("#lbCap").textContent=b.dataset.cap||"";$("#lbPdf").style.display="none";$("#lb").classList.add("on");$("#lbClose").focus()});
+
+// home page: a glimpse of every page in place of the small buttons
+document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(p.page)card.insertAdjacentHTML('beforeend',`<a class="more" href="#project-${esc(p.page.id)}">Open the full project →</a>`)});
+const first1=p=>{const x=(p.photos||[])[0];return x?(typeof x==="string"?x:x.src):""};
+const GL=[
+ {id:"projects",t:"Projects",n:PROJECTS.length,u:"projects",imgs:(typeof HOME_PROJECT_PHOTOS!=="undefined"?HOME_PROJECT_PHOTOS:PROJECTS.map(first1).filter(s=>s&&!/\.svg$/.test(s))).slice(0,3),items:PROJECTS.slice(0,3).map(p=>p.title),size:"big"},
+ {id:"engineering-shorts",t:"Engineering Shorts",n:SHORTS.clips.length,u:"shorts",imgs:SHORTS.clips.slice(0,3).map(c=>c.poster),items:SHORTS.clips.slice(0,2).map(c=>c.title),size:"tall"},
+ {id:"research",t:"Researches",n:RESEARCH.length,u:"studies",items:RESEARCH.slice(0,3).map(r=>r.title),size:"half",tone:"green"},
+ {id:"certifications",t:"Certifications",n:CERTIFICATES.length,u:"certificates",imgs:CERTIFICATES.filter(c=>c.image).slice(0,3).map(c=>c.image),cert:1,size:"half"},
+ {id:"shake-test",t:"Shake Test Game",n:100,u:"levels",items:["Play it in the browser","Download for Android"],tone:"ivory"},
+ {id:"about",t:"About",imgs:[SITE.aboutPhoto],items:[LANGUAGES.map(l=>l.name).join(", ")]},
+ {id:"work",t:"Work Experiences",n:WORK.length,u:"roles",imgs:WORK_PHOTOS.slice(0,2),items:WORK.map(w=>w.role)},
+ {id:"involvements",t:"Involvements",n:INVOLVEMENTS.length,u:"teams",imgs:PUSH.filter(x=>/ewb|seds|omlas/.test(x.photo)).map(x=>x.photo),items:INVOLVEMENTS.slice(0,2).map(v=>`${v.role}, ${v.name}`)},
+ {id:"extras",t:"Extras",imgs:EXTRAS.map(x=>x.poster).filter(s=>!/\.svg$/.test(s)),items:[EXTRAS.map(x=>x.title).join(", ")]},
+ {id:"contact",t:"Contact",items:[SITE.email,SITE.location],tone:"green"},
+ {id:"recipes",t:"Recipes by Ishan",items:[`On TikTok, ${MEDIA.recipes.handle}`],size:"half",tone:"plain"},
+ {id:"gadgets",t:"Gadget Reviews",items:[`On Instagram, ${MEDIA.gadgets.handle}`],size:"half",tone:"plain"}
+].map(x=>({...x,line:(typeof GLIMPSE!=="undefined"&&GLIMPSE[x.id])||""}));
+const cnt=x=>x.n?`<div class="gcount">${x.n}<small>${esc(x.u)}</small></div>`:"";
+const imgs=(x,n)=>x.imgs&&x.imgs.length?`<div class="gimgs">${x.imgs.slice(0,n||3).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>`:"";
+const LAYOUTS={
+ deck:()=>`<div class="deck">${GL.map(x=>`<a class="gcard ${x.size||""} ${x.cert?"gcert":""} ${x.tone&&x.tone!=="plain"?x.tone:""}" href="#${x.id}"><h3><span>${esc(x.t)}</span></h3><p class="gline">${esc(x.line)}</p>${x.size==="big"||x.size==="tall"||x.cert||x.id==="work"||x.id==="about"||x.id==="extras"||x.id==="involvements"?imgs(x,x.size==="big"?3:x.id==="about"?1:3):""}${x.n?`<div style="margin-top:14px">${cnt(x)}</div>`:""}${x.items&&!(x.cert)?`<ul class="gitems">${x.items.slice(0,x.size==="big"?3:2).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}<span class="gopen" style="margin-top:auto;padding-top:14px">Open →</span></a>`).join("")}</div>`,
+};
+const NEWP=PROJECTS.filter(p=>p.page);
+const SLOT={
+ deck:()=>`<div class="hstats">${[["projects",PROJECTS.length,"projects"],["research",RESEARCH.length,"research studies"],["certifications",CERTIFICATES.length,"certificates"],["engineering-shorts",SHORTS.clips.length,"engineering shorts"]].map(([h,n,t])=>`<a href="#${h}"><b>${n}</b><span>${t}</span></a>`).join("")}</div>`,
+};
+
+// harbour layout
+const H=typeof HOME!=="undefined"?HOME:{groups:[]};
+const GI=Object.fromEntries([...GL,{id:"blogs",t:"Blogs",n:BLOGS.posts.length,u:"posts",items:[BLOGS.posts[0]&&BLOGS.posts[0].title],line:(typeof GLIMPSE!=="undefined"&&GLIMPSE.blogs)||""}].map(x=>[x.id,x]));
+const thumb=x=>{const im=x.imgs||[];
+ if(x.id==="certifications")return `<div class="thumb fan">${im.slice(0,3).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>`;
+ if(x.id==="engineering-shorts")return `<div class="thumb film">${im.slice(0,3).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>`;
+ if(x.id==="shake-test")return `<div class="thumb bricks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+ if(im.length)return `<div class="thumb${x.id==="about"?" round":""}"><img src="${esc(im[0])}" alt="" loading="lazy"></div>`;
+ return `<div class="thumb word" aria-hidden="true">${esc(x.t[0])}</div>`};
+const ditem=id=>{const x=GI[id];if(!x)return"";const peek=x.id==="research"||x.id==="blogs"?(x.items||[])[0]:"";
+ return `<a class="ditem" href="#${x.id}">${thumb(x)}<div><b>${esc(x.t)}${x.n?`<i>${x.n} ${esc(x.u)}</i>`:""}</b><span>${esc(x.line)}</span>${peek?`<em>Latest: ${esc(peek)}</em>`:""}</div></a>`};
+LAYOUTS.harbour=()=>`<div class="hb-head"><div><div class="kicker">Selected work</div><h2 class="serif" style="margin-top:22px">${esc(H.featuredTitle||"What I’ve built")}</h2></div><p>${esc(H.featuredNote||"")}</p></div>
+ <div class="feat">${NEWP.map((p,i)=>{const g=p.page,im=first1(p),st=(g.homeStats||[0,1]).map(k=>g.stats[k]).filter(Boolean);
+  const pic=im?`<div class="fpic${/glof|dwg/.test(im)?" chart":""}"><img src="${esc(g.homePhoto||im)}" alt="" loading="lazy"><span class="fno">${String(i+1).padStart(2,"0")}</span></div>`:`<div class="fpic type"><span class="fno">${String(i+1).padStart(2,"0")}</span><b>${esc((g.homePanel||g.stats[0])[0])}</b><span>${esc((g.homePanel||g.stats[0])[1])}</span></div>`;
+  return `<a class="frow" href="#project-${esc(g.id)}">${pic}<div class="ftx"><div class="org">${esc(p.org)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="ffacts">${st.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div><span class="fgo">Read the project</span></div></a>`}).join("")}</div>
+ <div class="fall"><a href="#projects">See all ${PROJECTS.length} projects ${arrow}</a></div>
+ <div class="dir"><div class="kicker">Find your way around</div><h2 class="serif" style="margin-top:22px">Everything on this site</h2>
+ <div class="dgroups">${H.groups.map((g,i)=>`<section class="dgroup ${["paper","sea","night"][i%3]}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p>${g.items.map(ditem).join("")}</section>`).join("")}</div></div>`;
+SLOT.harbour=()=>`<div class="hintro"><p>${esc(H.intro||SITE.intro)}</p><div class="acts"><a href="#explore">See my work</a><a class="o" href="#contact">Get in touch</a></div></div>`;
+const qs=new URLSearchParams(location.search).get("home");
+let HL=LAYOUTS[qs]?qs:(typeof HOME_LAYOUT!=="undefined"&&LAYOUTS[HOME_LAYOUT]?HOME_LAYOUT:"harbour");
+function renderHome(){document.body.classList.toggle("hb",HL==="harbour");$("#glimpses").innerHTML=LAYOUTS[HL]();$("#hslot").innerHTML=SLOT[HL]();
+ ["#explore .kicker","#explore>.wrap>h2.serif","#explore>.wrap>.quote"].forEach(q=>{const e=document.querySelector(q);if(e)e.style.display=HL==="harbour"?"none":""});
+ document.querySelectorAll(".hpick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===HL))}
+if(qs||window.HOME_PREVIEW){document.body.insertAdjacentHTML("beforeend",`<div class="hpick" role="group" aria-label="Try a home page layout"><span>Home layout</span>${[["harbour","New design"],["deck","Earlier deck"]].map(([l,n])=>`<button data-l="${l}">${n}</button>`).join("")}</div>`);
+ document.querySelector(".hpick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;HL=b.dataset.l;renderHome()})}
+renderHome();
 
 // certificates
 let grp="all",q="";

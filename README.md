@@ -61,3 +61,12 @@ The site runs Google AdSense auto ads with publisher ID `ca-pub-6922754696758233
 6. In AdSense **Privacy & messaging**, turn on the European regulations consent message. The privacy page says visitors from the EEA, UK and Switzerland are asked for consent, and this is what does it.
 
 The privacy policy is `privacy.html`, linked from the footer. Change its "Last updated" date when you edit it.
+
+## 5. Home page layout and project pages
+
+The small buttons on the home page are replaced by a section that shows a glimpse of every page: its pictures, a count and a few items, taken straight from `content.js`, so it stays up to date by itself.
+
+- **Layout:** `HOME_LAYOUT` near the end of `content.js` is `"harbour"` (intro, four featured projects, then "Everything on this site"). `"deck"` is the earlier card layout; add `?home=deck` to the address to look at it.
+- **Home page text:** edit `HOME` (the intro under your photo, the featured heading and the three boxes of pages) and `GLIMPSE` (the line under each page's name). The featured projects are the ones in `PROJECTS` with a `page` block, in order.
+- **Project pages:** any project in `PROJECTS` with a `page: { ... }` block gets its own page at `#project-<id>` and an "Open the full project" link on its card. Copy one of the four existing blocks to make another. In `figs`, the numbers point at the project's `photos` list followed by its `extra` list, counting from 0.
+- The Satdobato 3D replay lives in `projects/satdobato-3d/` with its own copy of three.js (MIT licence in that folder).
