@@ -364,6 +364,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:980px){.dgroups{grid-template-columns:1fr 1fr}.dgroup.night{grid-column:1/-1}}
 @media(max-width:620px){.dgroups{grid-template-columns:1fr}.ditem{grid-template-columns:64px minmax(0,1fr)}.thumb{width:64px;height:56px}}
 body.hb .wwm{display:none}
+/* engineering projects: one window, four panes */
+.window{margin-top:clamp(30px,4vw,50px);display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#7a4e28;padding:14px;border:1px solid #3a2512;box-shadow:inset 0 0 0 4px #5d3a1d,0 20px 50px rgba(0,0,0,.5)}
+.pane{background:#0d0d0d;display:flex;flex-direction:column;scroll-margin-top:70px}
+.pane.open{grid-column:1/-1}.pane.open .pglass{aspect-ratio:21/8}
+.pglass{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1a1a1a}
+.pglass img{width:100%;height:100%;object-fit:cover}.pglass img.chart{object-fit:contain;background:#fff;padding:6px}
+.pglass:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%);pointer-events:none}
+.ptype{height:100%;background:var(--green);display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,2.6vw,36px)}.ptype b{font:400 clamp(48px,5.6vw,84px)/1 "Gilda Display",serif;color:var(--btn)}.ptype span{color:#e3ece4;margin-top:10px;max-width:34ch}
+.pno{position:absolute;left:0;top:0;background:#000;color:var(--btn);font:400 18px "Gilda Display",serif;padding:8px 14px}
+.ptxt{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;flex:1}
+.ptxt .org{color:var(--tan);font-size:14px;font-weight:500}.ptxt h3{font:400 clamp(26px,2.4vw,36px)/1.1 "Gilda Display",serif;margin:8px 0 12px}
+.ptxt>p{color:#d4d4d4;margin:0;font-size:16px}
+.popen{all:unset;cursor:pointer;align-self:flex-start;margin-top:22px;font-weight:600;border-bottom:1.5px solid var(--btn);padding-bottom:3px}.popen:hover{color:var(--btn)}.popen:focus-visible{outline:2px solid var(--btn);outline-offset:4px}
+.pdet{margin-top:10px;border-top:1px solid #2a2a2a;padding-top:6px}.pdet .plead{margin-top:16px}
+.wpart{margin-top:30px;max-width:900px}.wpart h4{font:400 clamp(22px,2vw,28px)/1.2 "Gilda Display",serif;margin:0 0 10px}
+.wpart p,.wpart ul{color:#d6d6d6;max-width:72ch}.wpart li{margin-bottom:6px}
+.pane .ppdf{align-self:flex-start}
+.fall{gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+@media(max-width:760px){.window{grid-template-columns:1fr;padding:8px;gap:8px}.pane.open{grid-column:auto}}
 /* preview switcher (only on preview copies, or with ?home= in the address) */
 .hpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;background:rgba(17,17,17,.94);border:1px solid #3a3a3a;border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .hpick span{color:#a8a8a8;margin-right:4px;white-space:nowrap}.hpick button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#fff;font-weight:600}
@@ -530,17 +549,26 @@ let lf=null;
 const LABEL={recipes:"FROM MY KITCHEN",gadgets:"TECH I'VE TESTED",swimming:"IN THE POOL",extras:"SHORE LEAVE",music:"THE SHIP'S MUSICIAN",blogs:"THE CAPTAIN'S LOG","engineering-shorts":"THE SHIPWRIGHT'S NOTES","shake-test":"STORM TRIALS"},TITLE={recipes:"Recipes by Ishan",gadgets:"Gadget Reviews",swimming:"Swimming",extras:"Extras",music:"Music",blogs:"Blogs","engineering-shorts":"Engineering Shorts","shake-test":"Shake Test"};
 const VIEWS=["recipes","gadgets","extras","swimming","music","blogs","engineering-shorts","shake-test"];
 const sea=()=>{const path=(y,a)=>{let p=`M0 ${y}`;for(let x=0;x<2400;x+=200)p+=` q50 -${a} 100 0 t100 0`;return p+" V120 H0z"};return `<div class="wave vsea" aria-hidden="true" style="--from:#000;--to:#161616"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path class="back" d="${path(55,22)}"/><path d="${path(75,16)}"/></svg><div class="sailer">${boat}</div></div>`};
-// full project pages, one per project that has a "page" block in content.js
-const pfig=(x,i)=>`<figure><button class="pph${/\.(svg|png)$/.test(x.src)&&/dwg/.test(x.src)?" dwg":""}" data-src="${esc(x.src)}" data-cap="${esc(x.cap||"")}" aria-label="Enlarge: ${esc(x.cap||"")}"><img src="${esc(x.src)}" alt="${esc(x.cap||"")}" loading="lazy"></button>${x.cap?`<figcaption>${esc(x.cap)}</figcaption>`:""}</figure>`;
-PROJECTS.filter(p=>p.page).forEach(p=>{const g=p.page,k="project-"+g.id;VIEWS.push(k);LABEL[k]=g.pill||"FROM THE SHIPYARD";TITLE[k]=p.title;
- const pool=[...(p.photos||[]),...(g.extra||[])].map(x=>typeof x==="string"?{src:x,cap:""}:x);
- const part=q=>`<section class="ppart"><h3>${esc(q.h)}</h3><div>${q.text?`<p>${esc(q.text)}</p>`:""}${q.list?`<ul>${q.list.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${q.table?`<div class="pscroll"><table class="ptable"><thead><tr>${q.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${q.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}${q.video&&p.video?`<figure class="ptour"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster)}" controls playsinline preload="none"></video><figcaption>${esc(p.video.caption)}</figcaption></figure>`:""}${q.figs?`<div class="pfigs">${q.figs.map(i=>pool[i]).filter(Boolean).map(pfig).join("")}</div>`:""}${q.pdf?`<a class="ppdf" href="${esc(q.pdf.href)}" target="_blank" rel="noopener">${esc(q.pdf.label)} ↗</a>`:""}</div></section>`;
- const v=document.createElement("section");v.className="view";v.dataset.view=k;v.setAttribute("aria-label",p.title);
- v.innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${esc(LABEL[k])}</span><a class="back" href="#projects">← Back to projects</a></div><h2>${esc(p.title)}</h2><p class="intro">${esc(p.org)}</p><p class="plead">${esc(g.lead)}</p>
- <div class="pstats">${(g.stats||[]).map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>${g.link?`<a class="pjump" href="${esc(g.link.href)}" target="_blank" rel="noopener">${esc(g.link.label)} ↗</a>`:""}
- ${(g.parts||[]).map(part).join("")}<div class="ptools">${(g.tools||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>
+// one "Engineering Projects" page: the projects with a "page" block, shown as four panes of one window
+const pfig=(x,i)=>`<figure><button class="pph${/dwg/.test(x.src)?" dwg":""}" data-src="${esc(x.src)}" data-cap="${esc(x.cap||"")}" aria-label="Enlarge: ${esc(x.cap||"")}"><img src="${esc(x.src)}" alt="${esc(x.cap||"")}" loading="lazy"></button>${x.cap?`<figcaption>${esc(x.cap)}</figcaption>`:""}</figure>`;
+const PJ="engineering-projects";VIEWS.push(PJ);LABEL[PJ]="THE SHIPYARD";TITLE[PJ]="Engineering Projects";
+{const v=document.createElement("section");v.className="view";v.dataset.view=PJ;v.setAttribute("aria-label","Engineering projects");
+ const pane=(p,i)=>{const g=p.page,pool=[...(p.photos||[]),...(g.extra||[])].map(x=>typeof x==="string"?{src:x,cap:""}:x),im=g.homePhoto||(pool[0]&&pool[0].src),st=(g.homeStats||[0,1]).map(k=>g.stats[k]).filter(Boolean),pn=g.homePanel||g.stats[0];
+  const part=q=>`<div class="wpart"><h4>${esc(q.h)}</h4>${q.text?`<p>${esc(q.text)}</p>`:""}${q.list?`<ul>${q.list.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${q.table?`<div class="pscroll"><table class="ptable"><thead><tr>${q.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${q.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}${q.video&&p.video?`<figure class="ptour"><video src="${esc(p.video.src)}" poster="${esc(p.video.poster)}" controls playsinline preload="none"></video><figcaption>${esc(p.video.caption)}</figcaption></figure>`:""}${q.figs?`<div class="pfigs">${q.figs.map(k=>pool[k]).filter(Boolean).map(pfig).join("")}</div>`:""}${q.pdf?`<a class="ppdf" href="${esc(q.pdf.href)}" target="_blank" rel="noopener">${esc(q.pdf.label)} ↗</a>`:""}</div>`;
+  return `<article class="pane" id="w-${esc(g.id)}"><div class="pglass">${im?`<img src="${esc(im)}" alt="" class="${/glof|dwg/.test(im)?"chart":""}" loading="lazy">`:`<div class="ptype"><b>${esc(pn[0])}</b><span>${esc(pn[1])}</span></div>`}<span class="pno">${String(i+1).padStart(2,"0")}</span></div>
+  <div class="ptxt"><div class="org">${esc(p.org)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="ffacts">${st.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+  ${g.link?`<a class="ppdf" href="${esc(g.link.href)}" target="_blank" rel="noopener">${esc(g.link.label)} ↗</a>`:""}
+  <button class="popen" aria-expanded="false" aria-controls="wd-${esc(g.id)}">Show the details</button>
+  <div class="pdet" id="wd-${esc(g.id)}" hidden><p class="plead">${esc(g.lead)}</p><div class="pstats">${(g.stats||[]).map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>${(g.parts||[]).map(part).join("")}<div class="ptools">${(g.tools||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div></div></div></article>`};
+ v.innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${esc(LABEL[PJ])}</span><a class="back" href="#home">← Back to home</a></div><h2>Engineering Projects</h2>
+ <p class="intro">Four projects: a flood study, a house, a busy junction and an earthquake retrofit. Open a pane to see how I did it and what came out of it.</p>
+ <div class="window">${PROJECTS.filter(p=>p.page).map(pane).join("")}</div>
+ <div class="fall"><a href="#projects">See all ${PROJECTS.length} projects ${arrow}</a></div></div>
  ${sea()}<div class="vbot"><div class="wrap"><div class="vfoot"><span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span><span>${esc(SITE.location)} · <a href="privacy.html">Privacy Policy</a></span></div></div></div>`;
- document.getElementById("lb").before(v)});
+ document.getElementById("lb").before(v);
+ const openPane=(el,on)=>{const b=el.querySelector(".popen"),d=el.querySelector(".pdet");el.classList.toggle("open",on);d.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"Hide the details":"Show the details";if(!on)el.querySelectorAll("video").forEach(x=>x.pause())};
+ v.addEventListener("click",e=>{const b=e.target.closest(".popen");if(!b)return;const el=b.closest(".pane");openPane(el,!el.classList.contains("open"));if(el.classList.contains("open"))el.scrollIntoView({behavior:"smooth",block:"start"})});
+ window.openProjectPane=id=>{const el=document.getElementById("w-"+id);if(!el)return;openPane(el,true);requestAnimationFrame(()=>el.scrollIntoView())};}
 const logq=k=>QUOTES[k]?`<p class="quote"><em><span>From the logbook: </span>${esc(QUOTES[k])}</em></p>`:"";
 for(const k of ["recipes","gadgets"]){const m=MEDIA[k];
  document.querySelector(`[data-view=${k}]`).innerHTML=`<div class="wrap"><div class="vhead"><span class="vpill">${LABEL[k]}</span><a class="back" href="#home">← Back to home</a></div>
@@ -595,7 +623,7 @@ document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECT
 document.addEventListener('click',e=>{const b=e.target.closest('.pph');if(!b)return;lf=document.activeElement;$("#lbImg").src=b.dataset.src;$("#lbImg").alt=b.dataset.cap||"";$("#lbCap").textContent=b.dataset.cap||"";$("#lbPdf").style.display="none";$("#lb").classList.add("on");$("#lbClose").focus()});
 
 // home page: a glimpse of every page in place of the small buttons
-document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(p.page)card.insertAdjacentHTML('beforeend',`<a class="more" href="#project-${esc(p.page.id)}">Open the full project →</a>`)});
+document.querySelectorAll('#projList .pcard').forEach((card,i)=>{const p=PROJECTS[i];if(p.page)card.insertAdjacentHTML('beforeend',`<a class="more" href="#project-${esc(p.page.id)}">See it on the Engineering Projects page →</a>`)});
 const first1=p=>{const x=(p.photos||[])[0];return x?(typeof x==="string"?x:x.src):""};
 const GL=[
  {id:"projects",t:"Projects",n:PROJECTS.length,u:"projects",imgs:(typeof HOME_PROJECT_PHOTOS!=="undefined"?HOME_PROJECT_PHOTOS:PROJECTS.map(first1).filter(s=>s&&!/\.svg$/.test(s))).slice(0,3),items:PROJECTS.slice(0,3).map(p=>p.title),size:"big"},
@@ -635,8 +663,8 @@ const ditem=id=>{const x=GI[id];if(!x)return"";const peek=x.id==="research"||x.i
 LAYOUTS.harbour=()=>`<div class="hb-head"><div><div class="kicker">Selected work</div><h2 class="serif" style="margin-top:22px">${esc(H.featuredTitle||"What I’ve built")}</h2></div><p>${esc(H.featuredNote||"")}</p></div>
  <div class="feat">${NEWP.map((p,i)=>{const g=p.page,im=first1(p),st=(g.homeStats||[0,1]).map(k=>g.stats[k]).filter(Boolean);
   const pic=im?`<div class="fpic${/glof|dwg/.test(im)?" chart":""}"><img src="${esc(g.homePhoto||im)}" alt="" loading="lazy"><span class="fno">${String(i+1).padStart(2,"0")}</span></div>`:`<div class="fpic type"><span class="fno">${String(i+1).padStart(2,"0")}</span><b>${esc((g.homePanel||g.stats[0])[0])}</b><span>${esc((g.homePanel||g.stats[0])[1])}</span></div>`;
-  return `<a class="frow" href="#project-${esc(g.id)}">${pic}<div class="ftx"><div class="org">${esc(p.org)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="ffacts">${st.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div><span class="fgo">Read the project</span></div></a>`}).join("")}</div>
- <div class="fall"><a href="#projects">See all ${PROJECTS.length} projects ${arrow}</a></div>
+  return `<a class="frow" href="#project-${esc(g.id)}">${pic}<div class="ftx"><div class="org">${esc(p.org)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="ffacts">${st.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div><span class="fgo">See the details</span></div></a>`}).join("")}</div>
+ <div class="fall"><a href="#engineering-projects">All four on one page ${arrow}</a><a href="#projects">See all ${PROJECTS.length} projects ${arrow}</a></div>
  <div class="dir"><div class="kicker">Find your way around</div><h2 class="serif" style="margin-top:22px">Everything on this site</h2>
  <div class="dgroups">${H.groups.map((g,i)=>`<section class="dgroup ${["paper","sea","night"][i%3]}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p>${g.items.map(ditem).join("")}</section>`).join("")}</div></div>`;
 SLOT.harbour=()=>`<div class="hintro"><p>${esc(H.intro||SITE.intro)}</p><div class="acts"><a href="#explore">See my work</a><a class="o" href="#contact">Get in touch</a></div></div>`;
@@ -669,12 +697,12 @@ $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());const h=location.hash.slice(1);stage(h==="shake-test");const isView=VIEWS.includes(h),solo=SOLO.includes(h);
+function route(){if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());let h=location.hash.slice(1),pane=null;if(/^project-/.test(h)){pane=h.slice(8);h="engineering-projects"}stage(h==="shake-test");const isView=VIEWS.includes(h),solo=SOLO.includes(h);
  document.body.classList.toggle("alt",isView);document.body.classList.toggle("solo",solo);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
  ids.forEach(id=>{document.getElementById(id).style.display=solo?(id===h?"":"none"):(SOLO.includes(id)?"none":"")});
  if(!isView)drawWaves(ids.filter(id=>!SOLO.includes(id)),solo?h:null);
- if(isView||solo){scrollTo(0,0);const t=isView?TITLE[h]:(document.querySelector(`#${h} h2`)||{}).textContent;document.title=`${t} · ${SITE.name}`}
+ if(isView||solo){scrollTo(0,0);if(pane)window.openProjectPane(pane);const t=isView?TITLE[h]:(document.querySelector(`#${h} h2`)||{}).textContent;document.title=`${t} · ${SITE.name}`}
  else{document.title=SITE.name;const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())}}
 addEventListener("hashchange",route);route();
 }
