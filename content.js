@@ -84,7 +84,7 @@ const PROJECTS = [
       { src: "img/projects/glof-thulagi-flood-maps.jpg", cap: "Thulagi, 20 m breach: maximum depth, velocity and arrival time down to Tal" },
       { src: "img/projects/glof-thulagi-hydrographs.jpg", cap: "Thulagi: flood peaks for 10, 20 and 30 m breaches, checked against Maskey et al. 2020" },
       { src: "img/projects/glof-thulagi-exposure.jpg", cap: "Thulagi: buildings by flood hazard class, 20 m breach" }],
-    page: { id: "glof", pill: "STORM WATCH", lead: "A glacial lake outburst flood (GLOF) happens when the loose moraine holding back a glacial lake gives way. I built 2D flood models for two lakes to answer three plain questions: how much water comes out, how fast it reaches people, and what is in its way.",
+    page: { id: "glof", pill: "STORM WATCH", homeStats: [2, 3], lead: "A glacial lake outburst flood (GLOF) happens when the loose moraine holding back a glacial lake gives way. I built 2D flood models for two lakes to answer three plain questions: how much water comes out, how fast it reaches people, and what is in its way.",
       stats: [["2", "glacial lakes modelled"], ["17", "flood runs in HEC-RAS 2D"], ["53 min", "until a Thulagi flood reaches Dharapani"], ["48 min", "until a Tsho Rolpa flood reaches Beding"]],
       parts: [
         { h: "Thulagi Lake, Manang", text: "Thulagi sits at about 4,040 m and grew from 0.89 km² in 2016 to about 1.02 km² today. If its moraine broke, the water would run 14 km down the Dona Khola to Dharapani, then through the Marsyangdi gorge to Tal. I modelled 10, 20 and 30 m breaches plus a rougher valley, a higher freeboard, a slow breach and a larger lake.",
@@ -136,7 +136,7 @@ const PROJECTS = [
       tools: ["PTV Vissim", "Python", "OpenStreetMap"] } },
 
   { title: "Seismic Retrofit Design of a Kathmandu Condominium", org: "Structural design project · ETABS, Python, NBC 105:2025", text: "A check of a real Kathmandu condominium against Nepal’s 2025 seismic code, followed by the design of two ways to strengthen it. Python drove ETABS for every model, so each change reran in minutes.", tags: ["Structural design", "Earthquake engineering", "ETABS"],
-    page: { id: "retrofit", pill: "STRENGTHENING THE HULL", lead: "The building is a real condominium studied by Malla et al. (2019). I modelled it in ETABS from that published data, checked it against NBC 105:2025, found it far too flexible, and designed two retrofit schemes that bring it within the code.",
+    page: { id: "retrofit", pill: "STRENGTHENING THE HULL", homeStats: [2, 3], homePanel: ["6.07 %", "storey drift before the retrofit, against a 2.5 % limit in NBC 105:2025"], lead: "The building is a real condominium studied by Malla et al. (2019). I modelled it in ETABS from that published data, checked it against NBC 105:2025, found it far too flexible, and designed two retrofit schemes that bring it within the code.",
       stats: [["6.07 %", "storey drift before the retrofit"], ["2.5 %", "drift limit in NBC 105:2025"], ["5", "retrofit options screened"], ["NPR 9.57 M", "indicative cost of the chosen scheme"]],
       parts: [
         { h: "What I did", list: ["Built the existing building in ETABS from published data, with cracked concrete and the code’s seismic loads.", "Screened five retrofit options, then took two through two rounds of design: A4 with new concrete walls and C4 with steel braces.", "Both pass every drift and member check. A4 comes out about 20 % cheaper than the braces.", "Sized the new members: 757 × 757 mm jacketed columns with twenty 32 mm bars, and 250 mm walls with 12 mm bars at 150 mm vertical and 175 mm horizontal on both faces."] },
@@ -336,11 +336,22 @@ const MEDIA = {
 
 
 /* HOME PAGE LAYOUT
-   Pick one: "deck", "logbook" or "islands". All three show a glimpse of every page
-   in place of the small buttons. Add ?home=deck (or logbook, islands) to the address to try another. */
-const HOME_LAYOUT = "deck";
-/* The three pictures on the home page's Projects glimpse. */
+   "harbour" is the current design. "deck" is the earlier card layout.
+   Add ?home=deck to the address to look at the other one without changing this file. */
+const HOME_LAYOUT = "harbour";
+/* The three pictures on the Projects glimpse in the "deck" layout. */
 const HOME_PROJECT_PHOTOS = ["img/projects/house-top-living.jpg", "img/projects/ftw-on-lake.jpg", "img/projects/glof-thulagi-flood-maps.jpg"];
+/* Home page text. "groups" lists which pages appear in each box of "Everything on this site". */
+const HOME = {
+  intro: "Final-year civil engineering student at Pulchowk Campus, IOE. I model floods, design buildings and study traffic, and I have a site engineer placement with Fujita Corporation from 2028.",
+  featuredTitle: "What I’ve built",
+  featuredNote: "Four recent projects, each with its own page that explains the problem, what I did and what came out of it, in plain words.",
+  groups: [
+    { title: "My engineering", note: "Projects, studies, jobs and training.", items: ["projects", "research", "work", "certifications"] },
+    { title: "Things I make", note: "Videos, a game and writing, for engineers and everyone else.", items: ["engineering-shorts", "shake-test", "blogs"] },
+    { title: "Off duty", note: "The rest of me.", items: ["about", "involvements", "extras", "recipes", "gadgets"] }
+  ]
+};
 /* One line under each page's name on the home page. */
 const GLIMPSE = {
   about: "Who I am, the languages I speak, and how I spend my time off.",
@@ -352,6 +363,7 @@ const GLIMPSE = {
   "engineering-shorts": "One-minute 3D explainers on why things are built the way they are.",
   "shake-test": "My earthquake building game: build, shake, see if it stands.",
   extras: "Swimming, music and my blogs.",
+  blogs: "What I write on Medium about student life and Nepal.",
   recipes: "What I’ve been cooking and baking lately.",
   gadgets: "Honest takes on the tech I use.",
   contact: "Get in touch for work, research or a chat."
