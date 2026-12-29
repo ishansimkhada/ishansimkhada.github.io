@@ -383,6 +383,53 @@ body.hb .wwm{display:none}
 .pane .ppdf{align-self:flex-start}
 .fall{gap:clamp(18px,3vw,40px);flex-wrap:wrap}
 @media(max-width:760px){.window{grid-template-columns:1fr;padding:8px;gap:8px}.pane.open{grid-column:auto}}
+/* home: bigger sections for projects, work and extras */
+.sc{margin-top:clamp(70px,8vw,120px)}
+.schead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:end}
+.schead .kicker{grid-column:1/-1}.schead h2{margin:0}.schead p{margin:0;color:#bdbdbd;font-size:clamp(15.5px,1.3vw,18px);max-width:50ch}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px) clamp(12px,1.6vw,22px);margin-top:clamp(26px,3vw,40px)}
+.bcard{text-decoration:none;display:block}
+.bpic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1a1a1a}
+.bpic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.bpic img.chart{object-fit:contain;background:#fff;padding:4px}
+.bcard:hover .bpic img{transform:scale(1.04)}
+.noimg{display:grid;place-items:center;background:var(--green);color:var(--btn);font:400 22px "Gilda Display",serif;text-align:center;padding:12px}.bpic .noimg,.plist .pth .noimg{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}.plist .pth{position:relative}
+.bcard b{display:block;font:400 clamp(19px,1.6vw,23px)/1.2 "Gilda Display",serif;margin-top:12px}.bcard span{display:block;color:var(--tan);font-size:13px;margin-top:4px}
+.bcard:hover b{color:var(--btn)}
+.band-green{background:var(--green);margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:clamp(50px,6vw,90px) 0}
+.band-green .wrapin{max-width:1366px;margin:0 auto;padding:0 clamp(18px,5.6vw,77px)}.band-green .schead p{color:#e3ece4}
+.bwork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,60px);margin-top:clamp(26px,3vw,40px);align-items:center}
+.wkrow{padding:16px 0;border-top:2px solid currentColor;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px}
+.wkrow:last-child{border-bottom:2px solid currentColor}.wkrow b{font:400 clamp(20px,1.9vw,26px)/1.2 "Gilda Display",serif}
+.wkrow span{display:block;font-size:14px;opacity:.85;line-height:1.45}.wkrow span+span{margin-top:6px}
+.wkpics{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}.wkpics img{width:100%;height:clamp(150px,18vw,260px);object-fit:cover}
+.sc .isles{margin-top:clamp(26px,3vw,40px)}.sc .isle img{aspect-ratio:4/3}
+@media(max-width:900px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bwork,.schead{grid-template-columns:1fr}}
+/* board */
+.cork{margin-top:clamp(26px,3vw,40px);background:#e8d6ab;background-image:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 80% 90%,rgba(120,80,30,.22),transparent 45%);color:#3a2512;border:10px solid #7a4e28;box-shadow:inset 0 0 0 2px #5d3a1d,0 20px 50px rgba(0,0,0,.5);padding:clamp(20px,3vw,44px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.cork h3{font:400 clamp(28px,2.6vw,38px)/1 "Gilda Display",serif;margin:0 0 18px}.bcol.side h3+*{margin-bottom:34px}
+.polas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px)}.polas.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pola{position:relative;display:block;background:#fff;padding:8px 8px 12px;box-shadow:0 6px 14px rgba(58,37,18,.35);transform:rotate(var(--r));text-decoration:none;color:#222;transition:transform .2s}
+.pola:hover{transform:rotate(0) scale(1.03);z-index:2}
+.pola img,.pola .noimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:grid}.pola .noimg{font-size:18px}.pola img.chart{object-fit:contain;background:#fff}
+.pola b{display:block;font:400 14.5px/1.25 "Gilda Display",serif;margin-top:8px}
+.pin{position:absolute;left:50%;top:-6px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#b23a3a;box-shadow:0 2px 3px rgba(0,0,0,.4);z-index:1}
+.note{position:relative;display:block;background:#fffbea;padding:18px 18px 14px;box-shadow:0 6px 14px rgba(58,37,18,.3);transform:rotate(-1deg);text-decoration:none;color:#3a2512}
+.note .wkrow{grid-template-columns:1fr;gap:4px;padding:10px 0;border-width:1px}.note .wkrow b{font-size:19px}.note .go{display:inline-block;margin-top:12px;font-weight:600;font-size:14px}
+@media(max-width:900px){.cork{grid-template-columns:1fr}.polas{grid-template-columns:repeat(2,minmax(0,1fr))}.polas.two{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.split h2{margin:22px 0 0}
+.plist{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid #fff}
+.plist a{display:grid;grid-template-columns:40px 110px minmax(0,1fr) 24px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #2a2a2a;text-decoration:none}
+.plist .pn{font:400 18px "Gilda Display",serif;color:#6b6b6b}.plist .pth{height:76px;overflow:hidden;background:#1a1a1a;display:block}.plist .pth img{width:100%;height:100%;object-fit:cover}.plist .pth img.chart{object-fit:contain;background:#fff}.plist .pth .noimg{font-size:14px}
+.plist b{display:block;font:400 clamp(19px,1.7vw,24px)/1.2 "Gilda Display",serif}.plist i{font-style:normal;color:var(--tan);font-size:13px}
+.plist .ar{color:var(--btn)}.plist a:hover b{color:var(--btn)}
+.spbox{padding:clamp(20px,2.4vw,32px);border:1px solid #2a2a2a;background:#111}.spbox+.spbox{margin-top:clamp(16px,2vw,24px)}.spbox.green{background:var(--green);border-color:var(--green)}
+.spbox h2{margin:14px 0 16px;font-size:clamp(38px,4vw,56px)}.spbox .wkpics{grid-template-columns:1fr 1fr;margin-bottom:12px}.spbox .wkpics img{height:clamp(120px,12vw,170px)}
+.spbox .wkrow{grid-template-columns:1fr;gap:4px;border-width:1.5px}.spbox .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--btn);text-decoration:none}.spbox.green .go{color:#fff;border-bottom:1.5px solid var(--btn)}
+.xstrip{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid #2a2a2a;text-decoration:none}
+.xstrip img{width:120px;height:80px;object-fit:cover}.xstrip img.chart{object-fit:contain;background:#222}.xstrip b{display:block;font:400 21px/1.2 "Gilda Display",serif}.xstrip span{color:#bdbdbd;font-size:14px}.xstrip:hover b{color:var(--btn)}
+@media(max-width:900px){.split{grid-template-columns:1fr}}@media(max-width:560px){.plist a{grid-template-columns:28px 80px minmax(0,1fr)}.plist .ar{display:none}.plist .pth{height:60px}}
 /* preview switcher (only on preview copies, or with ?home= in the address) */
 .hpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;background:rgba(17,17,17,.94);border:1px solid #3a3a3a;border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .hpick span{color:#a8a8a8;margin-right:4px;white-space:nowrap}.hpick button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#fff;font-weight:600}
@@ -660,20 +707,49 @@ const thumb=x=>{const im=x.imgs||[];
  return `<div class="thumb word" aria-hidden="true">${esc(x.t[0])}</div>`};
 const ditem=id=>{const x=GI[id];if(!x)return"";const peek=x.id==="research"||x.id==="blogs"?(x.items||[])[0]:"";
  return `<a class="ditem" href="#${x.id}">${thumb(x)}<div><b>${esc(x.t)}${x.n?`<i>${x.n} ${esc(x.u)}</i>`:""}</b><span>${esc(x.line)}</span>${peek?`<em>Latest: ${esc(peek)}</em>`:""}</div></a>`};
+// bigger home sections for projects, work and extras. Three designs: bands, board, split (HOME_SHOWCASE in content.js, or ?show= in the address)
+const BIG=["projects","work","extras"];
+const PALL=PROJECTS.map((p,i)=>({n:i+1,t:p.title,org:p.org,im:first1(p),href:p.page?`#project-${p.page.id}`:"#projects",tag:(p.tags||[])[0]||""}));
+const XTRA=EXTRAS.map(x=>({...x,n:x.id==="swimming"?SWIMMING.clips.length:x.id==="music"?MUSIC.clips.length:x.id==="blogs"?BLOGS.posts.length:0,u:x.id==="blogs"?"posts":"clips"}));
+const pimg=(x,cls)=>x.im?`<img src="${esc(x.im)}" alt="" loading="lazy" class="${/glof|dwg|\.svg$/.test(x.im)?"chart ":""}${cls||""}">`:`<span class="noimg">${esc(x.tag)}</span>`;
+const wrows=()=>WORK.map(w=>`<div class="wkrow"><b>${esc(w.role)}</b><div>${w.places.map(pl=>`<span>${pl.map(esc).join(" · ")}</span>`).join("")}</div></div>`).join("");
+const SHOW={
+ bands:()=>`<section class="sc bands"><div class="schead"><div class="kicker">All my projects</div><h2 class="serif">Projects</h2><p>${PROJECTS.length} projects, from flood models and house design to floating wetlands built with communities.</p></div>
+  <div class="bgrid">${PALL.map(x=>`<a class="bcard" href="${esc(x.href)}"><div class="bpic">${pimg(x)}<span class="pno">${String(x.n).padStart(2,"0")}</span></div><b>${esc(x.t)}</b><span>${esc(x.org)}</span></a>`).join("")}</div>
+  <div class="fall"><a href="#projects">Open the projects page ${arrow}</a></div></section>
+  <section class="sc band-green"><div class="wrapin"><div class="schead"><div class="kicker">Where I’ve worked</div><h2 class="serif">Work Experience</h2><p>Teaching science and maths in Kathmandu schools, and a site engineer placement with Fujita Corporation.</p></div>
+  <div class="bwork"><div class="wk">${wrows()}</div><div class="wkpics">${WORK_PHOTOS.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div></div>
+  <div class="fall"><a href="#work">Open work experience ${arrow}</a></div></div></section>
+  <section class="sc"><div class="schead"><div class="kicker">Off the clock</div><h2 class="serif">Extras</h2><p>Swimming, music and writing: what I do when I’m not at a desk or on site.</p></div>
+  <div class="isles">${XTRA.map(x=>`<a class="isle" href="#${esc(x.id)}"><img src="${esc(x.poster)}" alt=""><div class="cap"><b>${esc(x.title)}</b><span>${esc(x.text)}</span><br><span class="go">${x.n} ${esc(x.u)} →</span></div></a>`).join("")}</div></section>`,
+ board:()=>`<section class="sc board"><div class="schead dark"><div class="kicker">Pinned up</div><h2 class="serif">Projects, work and extras</h2><p>Everything I’ve built, taught and enjoyed, pinned to one board. Click anything to open it.</p></div>
+  <div class="cork"><div class="bcol"><h3>Projects</h3><div class="polas">${PALL.map((x,i)=>`<a class="pola" href="${esc(x.href)}" style="--r:${[-2.5,1.8,-1,2.6,-1.8,1.2,-2.2,2][i%8]}deg"><i class="pin"></i>${pimg(x)}<b>${esc(x.t)}</b></a>`).join("")}</div></div>
+  <div class="bcol side"><h3>Work</h3><a class="note" href="#work"><i class="pin"></i>${wrows()}<span class="go">Open work experience →</span></a>
+  <h3>Extras</h3><div class="polas two">${XTRA.map((x,i)=>`<a class="pola" href="#${esc(x.id)}" style="--r:${[2,-2.4,1.4][i%3]}deg"><i class="pin"></i><img src="${esc(x.poster)}" alt="" loading="lazy" class="${/\.svg$/.test(x.poster)?"chart":""}"><b>${esc(x.title)} · ${x.n} ${esc(x.u)}</b></a>`).join("")}</div></div></div></section>`,
+ split:()=>`<section class="sc split"><div class="spl"><div class="kicker">All my projects</div><h2 class="serif">Projects</h2>
+  <ol class="plist">${PALL.map(x=>`<li><a href="${esc(x.href)}"><span class="pn">${String(x.n).padStart(2,"0")}</span><span class="pth">${pimg(x)}</span><span class="ptx"><b>${esc(x.t)}</b><i>${esc(x.org)}</i></span><span class="ar">→</span></a></li>`).join("")}</ol></div>
+  <div class="spr"><div class="spbox green"><div class="kicker">Where I’ve worked</div><h2 class="serif">Work</h2><div class="wkpics">${WORK_PHOTOS.slice(0,2).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>${wrows()}<a class="go" href="#work">Open work experience →</a></div>
+  <div class="spbox"><div class="kicker">Off the clock</div><h2 class="serif">Extras</h2>${XTRA.map(x=>`<a class="xstrip" href="#${esc(x.id)}"><img src="${esc(x.poster)}" alt="" loading="lazy" class="${/\.svg$/.test(x.poster)?"chart":""}"><span><b>${esc(x.title)}</b>${esc(x.text)}</span></a>`).join("")}</div></div></section>`
+};
+const sq=new URLSearchParams(location.search).get("show");
+let SV=SHOW[sq]?sq:(typeof HOME_SHOWCASE!=="undefined"?HOME_SHOWCASE:"");
 LAYOUTS.harbour=()=>`<div class="hb-head"><div><div class="kicker">Selected work</div><h2 class="serif" style="margin-top:22px">${esc(H.featuredTitle||"What I’ve built")}</h2></div><p>${esc(H.featuredNote||"")}</p></div>
  <div class="feat">${NEWP.map((p,i)=>{const g=p.page,im=first1(p),st=(g.homeStats||[0,1]).map(k=>g.stats[k]).filter(Boolean);
   const pic=im?`<div class="fpic${/glof|dwg/.test(im)?" chart":""}"><img src="${esc(g.homePhoto||im)}" alt="" loading="lazy"><span class="fno">${String(i+1).padStart(2,"0")}</span></div>`:`<div class="fpic type"><span class="fno">${String(i+1).padStart(2,"0")}</span><b>${esc((g.homePanel||g.stats[0])[0])}</b><span>${esc((g.homePanel||g.stats[0])[1])}</span></div>`;
   return `<a class="frow" href="#project-${esc(g.id)}">${pic}<div class="ftx"><div class="org">${esc(p.org)}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="ffacts">${st.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div><span class="fgo">See the details</span></div></a>`}).join("")}</div>
  <div class="fall"><a href="#engineering-projects">All four on one page ${arrow}</a><a href="#projects">See all ${PROJECTS.length} projects ${arrow}</a></div>
- <div class="dir"><div class="kicker">Find your way around</div><h2 class="serif" style="margin-top:22px">Everything on this site</h2>
- <div class="dgroups">${H.groups.map((g,i)=>`<section class="dgroup ${["paper","sea","night"][i%3]}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p>${g.items.map(ditem).join("")}</section>`).join("")}</div></div>`;
+ ${SHOW[SV]?SHOW[SV]():""}
+ <div class="dir"><div class="kicker">Find your way around</div><h2 class="serif" style="margin-top:22px">${SHOW[SV]?"Everything else":"Everything on this site"}</h2>
+ <div class="dgroups">${H.groups.map(g=>({...g,items:g.items.filter(id=>!(SHOW[SV]&&BIG.includes(id)))})).filter(g=>g.items.length).map((g,i)=>`<section class="dgroup ${["paper","sea","night"][i%3]}"><h3>${esc(g.title)}</h3><p>${esc(g.note)}</p>${g.items.map(ditem).join("")}</section>`).join("")}</div></div>`;
 SLOT.harbour=()=>`<div class="hintro"><p>${esc(H.intro||SITE.intro)}</p><div class="acts"><a href="#explore">See my work</a><a class="o" href="#contact">Get in touch</a></div></div>`;
 const qs=new URLSearchParams(location.search).get("home");
 let HL=LAYOUTS[qs]?qs:(typeof HOME_LAYOUT!=="undefined"&&LAYOUTS[HOME_LAYOUT]?HOME_LAYOUT:"harbour");
 function renderHome(){document.body.classList.toggle("hb",HL==="harbour");$("#glimpses").innerHTML=LAYOUTS[HL]();$("#hslot").innerHTML=SLOT[HL]();
  ["#explore .kicker","#explore>.wrap>h2.serif","#explore>.wrap>.quote"].forEach(q=>{const e=document.querySelector(q);if(e)e.style.display=HL==="harbour"?"none":""});
  document.querySelectorAll(".hpick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===HL))}
-if(qs||window.HOME_PREVIEW){document.body.insertAdjacentHTML("beforeend",`<div class="hpick" role="group" aria-label="Try a home page layout"><span>Home layout</span>${[["harbour","New design"],["deck","Earlier deck"]].map(([l,n])=>`<button data-l="${l}">${n}</button>`).join("")}</div>`);
+if(sq){document.body.insertAdjacentHTML("beforeend",`<div class="hpick" role="group" aria-label="Try a design"><span>Design</span>${[["bands","1 Bands"],["board","2 Board"],["split","3 Split"]].map(([l,n])=>`<button data-s="${l}" aria-pressed="${l===SV}">${n}</button>`).join("")}</div>`);
+ document.querySelector(".hpick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;SV=b.dataset.s;renderHome();document.querySelectorAll(".hpick button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===SV))})}
+else if(qs||window.HOME_PREVIEW){document.body.insertAdjacentHTML("beforeend",`<div class="hpick" role="group" aria-label="Try a home page layout"><span>Home layout</span>${[["harbour","New design"],["deck","Earlier deck"]].map(([l,n])=>`<button data-l="${l}">${n}</button>`).join("")}</div>`);
  document.querySelector(".hpick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;HL=b.dataset.l;renderHome()})}
 renderHome();
 

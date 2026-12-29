@@ -341,6 +341,9 @@ const MEDIA = {
 const HOME_LAYOUT = "harbour";
 /* The three pictures on the Projects glimpse in the "deck" layout. */
 const HOME_PROJECT_PHOTOS = ["img/projects/house-top-living.jpg", "img/projects/ftw-on-lake.jpg", "img/projects/glof-thulagi-flood-maps.jpg"];
+/* Bigger home sections for Projects, Work Experience and Extras: "bands", "board" or "split".
+   Leave it "" to keep them as small rows. Add ?show=bands (or board, split) to the address to try one. */
+const HOME_SHOWCASE = "";
 /* Home page text. "groups" lists which pages appear in each box of "Everything on this site". */
 const HOME = {
   intro: "Final-year civil engineering student at Pulchowk Campus, IOE. I model floods, design buildings and study traffic, and I have a site engineer placement with Fujita Corporation from 2028.",
