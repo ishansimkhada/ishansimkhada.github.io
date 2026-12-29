@@ -78,8 +78,9 @@ const EDUCATION = [
 ];
 
 const PROJECTS = [
-  /* Projects with a "page" block also get their own full page (opened from the card). */
-  { title: "Glacial Lake Outburst Flood Modelling", org: "Portfolio project · HEC-RAS 2D, QGIS, Python", text: "What-if 2D flood models of two of Nepal’s riskiest glacial lakes, Thulagi in Manang and Tsho Rolpa in Rolwaling: how big the flood could be, how fast it reaches the villages below, and which buildings, roads and bridges lie in its path.", tags: ["Flood hazard", "HEC-RAS", "GIS"],
+  /* Projects with a "page" block also show on the Engineering Projects page.
+   kind: "design" puts a project under "Designed in software"; leave it out for "Built on site". */
+  { kind: "design", title: "Glacial Lake Outburst Flood Modelling", org: "Portfolio project · HEC-RAS 2D, QGIS, Python", text: "What-if 2D flood models of two of Nepal’s riskiest glacial lakes, Thulagi in Manang and Tsho Rolpa in Rolwaling: how big the flood could be, how fast it reaches the villages below, and which buildings, roads and bridges lie in its path.", tags: ["Flood hazard", "HEC-RAS", "GIS"],
     photos: [
       { src: "img/projects/glof-thulagi-flood-maps.jpg", cap: "Thulagi, 20 m breach: maximum depth, velocity and arrival time down to Tal" },
       { src: "img/projects/glof-thulagi-hydrographs.jpg", cap: "Thulagi: flood peaks for 10, 20 and 30 m breaches, checked against Maskey et al. 2020" },
@@ -98,7 +99,7 @@ const PROJECTS = [
       ],
       tools: ["HEC-RAS 7.0", "QGIS", "Google Earth Engine", "Python", "Copernicus GLO-30", "OpenStreetMap"] } },
 
-  { title: "Four-Storey House Design, Kathmandu", org: "Architectural design · Blender, CAD drawings", text: "Plans, elevations, sections, interiors and a 3D walk-through for a real house on a 2,098 sq ft Kathmandu plot: two rental floors below, two family floors above, and the top floor arranged to catch the sun past the tall building on the south.", tags: ["Architecture", "Interior design", "3D modelling"],
+  { kind: "design", title: "Four-Storey House Design, Kathmandu", org: "Architectural design · Blender, CAD drawings", text: "Plans, elevations, sections, interiors and a 3D walk-through for a real house on a 2,098 sq ft Kathmandu plot: two rental floors below, two family floors above, and the top floor arranged to catch the sun past the tall building on the south.", tags: ["Architecture", "Interior design", "3D modelling"],
     photos: [
       { src: "img/projects/house-overview.jpg", cap: "Ground floor cut open: rental rooms, parking and the stair" },
       { src: "img/projects/house-top-living.jpg", cap: "Top floor living room" },
@@ -123,7 +124,7 @@ const PROJECTS = [
         { src: "img/projects/house-road-gates.jpg", cap: "Road, gates and parking" }],
       tools: ["Blender", "CAD drawings (DXF)", "Python"] } },
 
-  { title: "Satdobato Chowk Traffic Microsimulation", org: "Transportation project · PTV Vissim", text: "A calibrated microsimulation of one of Lalitpur’s busiest junctions, built from OpenStreetMap and published traffic counts. It matches the field counts on 11 of 14 turning movements and shows the Godawari approach as the place the junction jams.", tags: ["Traffic engineering", "Vissim", "Calibration"],
+  { kind: "design", title: "Satdobato Chowk Traffic Microsimulation", org: "Transportation project · PTV Vissim", text: "A calibrated microsimulation of one of Lalitpur’s busiest junctions, built from OpenStreetMap and published traffic counts. It matches the field counts on 11 of 14 turning movements and shows the Godawari approach as the place the junction jams.", tags: ["Traffic engineering", "Vissim", "Calibration"],
     photos: [{ src: "img/projects/satdobato-3d-replay.jpg", cap: "3D replay of one simulated morning-peak run in Vissim" }],
     page: { id: "satdobato", pill: "CHARTING THE CROSSROADS", lead: "Satdobato Chowk, where the Ring Road meets the Lagankhel and Godawari roads, has more published traffic data than any other junction in the Valley. That let me build a Vissim model on one set of counts and check it on a second, independent set.",
       stats: [["11 of 14", "turning movements match the counts"], ["91 %", "of flows by vehicle type match"], ["102 s", "mean delay per vehicle (LOS F)"], ["68 %", "of vehicles are motorcycles"]],
@@ -135,7 +136,7 @@ const PROJECTS = [
       ],
       tools: ["PTV Vissim", "Python", "OpenStreetMap"] } },
 
-  { title: "Seismic Retrofit Design of a Kathmandu Condominium", org: "Structural design project · ETABS, Python, NBC 105:2025", text: "A check of a real Kathmandu condominium against Nepal’s 2025 seismic code, followed by the design of two ways to strengthen it. Python drove ETABS for every model, so each change reran in minutes.", tags: ["Structural design", "Earthquake engineering", "ETABS"],
+  { kind: "design", title: "Seismic Retrofit Design of a Kathmandu Condominium", org: "Structural design project · ETABS, Python, NBC 105:2025", text: "A check of a real Kathmandu condominium against Nepal’s 2025 seismic code, followed by the design of two ways to strengthen it. Python drove ETABS for every model, so each change reran in minutes.", tags: ["Structural design", "Earthquake engineering", "ETABS"],
     page: { id: "retrofit", pill: "STRENGTHENING THE HULL", homeStats: [2, 3], homePanel: ["6.07 %", "storey drift before the retrofit, against a 2.5 % limit in NBC 105:2025"], lead: "The building is a real condominium studied by Malla et al. (2019). I modelled it in ETABS from that published data, checked it against NBC 105:2025, found it far too flexible, and designed two retrofit schemes that bring it within the code.",
       stats: [["6.07 %", "storey drift before the retrofit"], ["2.5 %", "drift limit in NBC 105:2025"], ["5", "retrofit options screened"], ["NPR 9.57 M", "indicative cost of the chosen scheme"]],
       parts: [
@@ -343,7 +344,9 @@ const HOME_LAYOUT = "harbour";
 const HOME_PROJECT_PHOTOS = ["img/projects/house-top-living.jpg", "img/projects/ftw-on-lake.jpg", "img/projects/glof-thulagi-flood-maps.jpg"];
 /* Bigger home sections for Projects, Work Experience and Extras: "bands", "board" or "split".
    Leave it "" to keep them as small rows. Add ?show=bands (or board, split) to the address to try one. */
-const HOME_SHOWCASE = "";
+const HOME_SHOWCASE = "board";
+/* Projects are split into two groups: kind: "design" (made in software) and everything else (built on site). */
+const PROJECT_KINDS = { design: { title: "Designed in software", note: "Models and designs I made on the computer." }, built: { title: "Built on site", note: "Things we built with communities and schools." } };
 /* Home page text. "groups" lists which pages appear in each box of "Everything on this site". */
 const HOME = {
   intro: "Final-year civil engineering student at Pulchowk Campus, IOE. I model floods, design buildings and study traffic, and I have a site engineer placement with Fujita Corporation from 2028.",

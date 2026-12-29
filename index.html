@@ -430,6 +430,18 @@ body.hb .wwm{display:none}
 .xstrip{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid #2a2a2a;text-decoration:none}
 .xstrip img{width:120px;height:80px;object-fit:cover}.xstrip img.chart{object-fit:contain;background:#222}.xstrip b{display:block;font:400 21px/1.2 "Gilda Display",serif}.xstrip span{color:#bdbdbd;font-size:14px}.xstrip:hover b{color:var(--btn)}
 @media(max-width:900px){.split{grid-template-columns:1fr}}@media(max-width:560px){.plist a{grid-template-columns:28px 80px minmax(0,1fr)}.plist .ar{display:none}.plist .pth{height:60px}}
+.pgrp+.pgrp{margin-top:34px}
+.pgrp h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 20px;font-weight:400}
+.ptab{display:inline-block;font:600 13px "Instrument Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;background:#3a2512;color:#e8d6ab;transform:rotate(-1deg)}
+.ptab.built{background:var(--green);color:#fff}
+.pgrp small{font-size:14px;opacity:.75}
+.polas.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ptag{display:inline-block;margin-top:6px;font:600 11px "Instrument Sans",sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#3a2512;border:1px solid #3a2512;padding:2px 6px}
+.ptag.built{color:var(--green);border-color:var(--green)}
+@media(max-width:1100px){.polas.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* projects page: the same two groups */
+.pkind{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;border-top:2px solid #fff;padding-top:14px;margin-top:10px}
+.pkind:first-child{margin-top:0}.pkind h3{font:400 clamp(28px,2.8vw,40px)/1.1 "Gilda Display",serif;margin:0}.pkind span{color:#a8a8a8;font-size:15px}
 /* preview switcher (only on preview copies, or with ?home= in the address) */
 .hpick{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;background:rgba(17,17,17,.94);border:1px solid #3a3a3a;border-radius:999px;padding:6px 8px 6px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .hpick span{color:#a8a8a8;margin-right:4px;white-space:nowrap}.hpick button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;color:#fff;font-weight:600}
@@ -584,7 +596,8 @@ $("#aboutText").innerHTML=ABOUT.map(p=>`<p>${esc(p)}</p>`).join("")+`<p>I work w
 $("#invList").innerHTML=INVOLVEMENTS.map(v=>`<div class="row"><div class="role">${esc(v.role)}</div><div class="who"><div>${esc(v.name)}${v.org?`<br>${esc(v.org)}`:""}<br>${esc(v.years)}</div></div><i class="dot"></i></div>`).join("");
 $("#workList").innerHTML=WORK.map(w=>`<div class="row"><div class="role">${esc(w.role)}</div><div class="who">${w.places.map(p=>`<div>${p.map(esc).join("<br>")}</div>`).join("")}</div><i class="dot"></i></div>`).join("");
 $("#workPhotos").innerHTML=WORK_PHOTOS.map(p=>`<img src="${esc(p)}" alt="">`).join("");
-$("#projList").innerHTML=PROJECTS.map((p,i)=>`<article class="pcard"><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${esc(p.title)}</h3><div class="org">${esc(p.org)}</div><p>${esc(p.text)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`).join("");
+{const PKD=typeof PROJECT_KINDS!=="undefined"?PROJECT_KINDS:null;const head=(p,i)=>{if(!PKD)return"";const k=p.kind==="design"?"design":"built",prev=i?(PROJECTS[i-1].kind==="design"?"design":"built"):null;return k!==prev?`<div class="pkind"><h3>${esc(PKD[k].title)}</h3><span>${esc(PKD[k].note)}</span></div>`:""};
+ $("#projList").innerHTML=PROJECTS.map((p,i)=>head(p,i)+(`<article class="pcard"><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${esc(p.title)}</h3><div class="org">${esc(p.org)}</div><p>${esc(p.text)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`)).join("")};
 $("#resList").innerHTML=RESEARCH.map(r=>`<div class="ritem"><div><h3>${esc(r.title)}</h3><div class="org">${esc(r.org)}</div></div><div class="st">${esc(r.status)}</div></div>`).join("");
 $("#pushList").innerHTML=PUSH.map(p=>`<div><img src="${esc(p.photo)}" alt=""><h3>${arrow}<span>${esc(p.title)}</span></h3><p>${esc(p.text)}</p></div>`).join("");
 const soc=SITE.socials.filter(s=>s.label!=="TikTok");
@@ -709,7 +722,8 @@ const ditem=id=>{const x=GI[id];if(!x)return"";const peek=x.id==="research"||x.i
  return `<a class="ditem" href="#${x.id}">${thumb(x)}<div><b>${esc(x.t)}${x.n?`<i>${x.n} ${esc(x.u)}</i>`:""}</b><span>${esc(x.line)}</span>${peek?`<em>Latest: ${esc(peek)}</em>`:""}</div></a>`};
 // bigger home sections for projects, work and extras. Three designs: bands, board, split (HOME_SHOWCASE in content.js, or ?show= in the address)
 const BIG=["projects","work","extras"];
-const PALL=PROJECTS.map((p,i)=>({n:i+1,t:p.title,org:p.org,im:first1(p),href:p.page?`#project-${p.page.id}`:"#projects",tag:(p.tags||[])[0]||""}));
+const PALL=PROJECTS.map((p,i)=>({n:i+1,t:p.title,org:p.org,im:first1(p),href:p.page?`#project-${p.page.id}`:"#projects",tag:(p.tags||[])[0]||"",kind:p.kind==="design"?"design":"built",tool:p.kind==="design"?((p.page&&p.page.tools||[])[0]||""):((p.tags||[])[0]||"")}));
+const PK=typeof PROJECT_KINDS!=="undefined"?PROJECT_KINDS:{design:{title:"Designed in software",note:""},built:{title:"Built on site",note:""}};
 const XTRA=EXTRAS.map(x=>({...x,n:x.id==="swimming"?SWIMMING.clips.length:x.id==="music"?MUSIC.clips.length:x.id==="blogs"?BLOGS.posts.length:0,u:x.id==="blogs"?"posts":"clips"}));
 const pimg=(x,cls)=>x.im?`<img src="${esc(x.im)}" alt="" loading="lazy" class="${/glof|dwg|\.svg$/.test(x.im)?"chart ":""}${cls||""}">`:`<span class="noimg">${esc(x.tag)}</span>`;
 const wrows=()=>WORK.map(w=>`<div class="wkrow"><b>${esc(w.role)}</b><div>${w.places.map(pl=>`<span>${pl.map(esc).join(" · ")}</span>`).join("")}</div></div>`).join("");
@@ -723,7 +737,7 @@ const SHOW={
   <section class="sc"><div class="schead"><div class="kicker">Off the clock</div><h2 class="serif">Extras</h2><p>Swimming, music and writing: what I do when I’m not at a desk or on site.</p></div>
   <div class="isles">${XTRA.map(x=>`<a class="isle" href="#${esc(x.id)}"><img src="${esc(x.poster)}" alt=""><div class="cap"><b>${esc(x.title)}</b><span>${esc(x.text)}</span><br><span class="go">${x.n} ${esc(x.u)} →</span></div></a>`).join("")}</div></section>`,
  board:()=>`<section class="sc board"><div class="schead dark"><div class="kicker">Pinned up</div><h2 class="serif">Projects, work and extras</h2><p>Everything I’ve built, taught and enjoyed, pinned to one board. Click anything to open it.</p></div>
-  <div class="cork"><div class="bcol"><h3>Projects</h3><div class="polas">${PALL.map((x,i)=>`<a class="pola" href="${esc(x.href)}" style="--r:${[-2.5,1.8,-1,2.6,-1.8,1.2,-2.2,2][i%8]}deg"><i class="pin"></i>${pimg(x)}<b>${esc(x.t)}</b></a>`).join("")}</div></div>
+  <div class="cork"><div class="bcol"><h3>Projects</h3>${["design","built"].map(k=>{const L=PALL.filter(x=>x.kind===k);return L.length?`<div class="pgrp"><h4><span class="ptab ${k}">${esc(PK[k].title)}</span><small>${esc(PK[k].note)}</small></h4><div class="polas four">${L.map((x,i)=>`<a class="pola" href="${esc(x.href)}" style="--r:${[-2.5,1.8,-1,2.6][i%4]}deg"><i class="pin"></i>${pimg(x)}<b>${esc(x.t)}</b>${x.tool?`<em class="ptag ${k}">${esc(x.tool)}</em>`:""}</a>`).join("")}</div></div>`:""}).join("")}</div>
   <div class="bcol side"><h3>Work</h3><a class="note" href="#work"><i class="pin"></i>${wrows()}<span class="go">Open work experience →</span></a>
   <h3>Extras</h3><div class="polas two">${XTRA.map((x,i)=>`<a class="pola" href="#${esc(x.id)}" style="--r:${[2,-2.4,1.4][i%3]}deg"><i class="pin"></i><img src="${esc(x.poster)}" alt="" loading="lazy" class="${/\.svg$/.test(x.poster)?"chart":""}"><b>${esc(x.title)} · ${x.n} ${esc(x.u)}</b></a>`).join("")}</div></div></div></section>`,
  split:()=>`<section class="sc split"><div class="spl"><div class="kicker">All my projects</div><h2 class="serif">Projects</h2>
