@@ -36,6 +36,18 @@ h2.serif{font-size:clamp(44px,7vw,96px);line-height:1;margin:0}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
 .bar a{text-decoration:none;font-weight:600;font-size:14px}
 .bar nav{display:flex;gap:clamp(16px,4vw,46px)}
+/* the section buttons from the old home page, in the bar between the name and Home/About/Contact */
+.bar .wrap{gap:18px}
+.bar .mainnav{flex:none}
+.bar .secnav{flex:1;display:flex;justify-content:safe center;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.bar .secnav::-webkit-scrollbar{display:none}
+.bar .secnav a{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--btn);color:var(--btnInk);font-weight:500;font-size:12.5px;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:transform .15s,background .15s}
+.bar .secnav a:hover{background:#fff;transform:translateY(-1px)}
+.bar .secnav a[aria-current="page"]{background:var(--tan)}
+.bar.two .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:10px;row-gap:10px}
+.bar.two .secnav{order:3;flex:0 0 100%;justify-content:flex-start;padding:2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.bar.two .secnav:after{content:"";flex:0 0 24px}
+html.two{scroll-padding-top:100px}
 /* HOME — positioned like the Canva page (1366 x 1002) */
 .hero{container-type:inline-size;position:relative;max-width:1366px;margin:0 auto;aspect-ratio:1366/1040;overflow:hidden}
 .hero>*{position:absolute}
@@ -469,7 +481,7 @@ body.alt .hpick,body.solo .hpick{display:none}
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+<header class="bar"><div class="wrap"><a href="#home" id="brand"></a><nav class="secnav" aria-label="Sections"><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#gadgets">Gadgets</a><a href="#recipes">Recipes</a><a href="#involvements">Involvements</a><a href="#certifications">Certificates</a><a href="#engineering-shorts">Shorts</a><a href="#extras">Extras</a><a href="#shake-test">Shake Test</a></nav><nav class="mainnav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
 
 <main>
 <section id="home" aria-label="Home">
@@ -787,7 +799,10 @@ $("#lbClose").addEventListener("click",closeLb);$("#lb").addEventListener("click
 addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 
 // views: recipes and gadgets open as their own page, everything else scrolls
-function route(){if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());let h=location.hash.slice(1),pane=null;if(/^project-/.test(h)){pane=h.slice(8);h="engineering-projects"}stage(h==="shake-test");const isView=VIEWS.includes(h),solo=SOLO.includes(h);
+function fitBar(){const b=document.querySelector(".bar"),n=b.querySelector(".secnav");b.classList.remove("two");document.documentElement.classList.remove("two");const t=n.scrollWidth>n.clientWidth+1;b.classList.toggle("two",t);document.documentElement.classList.toggle("two",t)}
+addEventListener("resize",fitBar);fitBar();if(document.fonts)document.fonts.ready.then(fitBar);
+function markSec(h){const k=/^project-/.test(h)||h==="engineering-projects"?"projects":h;document.querySelectorAll(".secnav a").forEach(a=>{if(a.getAttribute("href")==="#"+k){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")})}
+function route(){markSec(location.hash.slice(1));if(location.hash==="#others"){history.replaceState(null,"","#certifications")}document.querySelectorAll("video").forEach(v=>v.pause());let h=location.hash.slice(1),pane=null;if(/^project-/.test(h)){pane=h.slice(8);h="engineering-projects"}stage(h==="shake-test");const isView=VIEWS.includes(h),solo=SOLO.includes(h);
  document.body.classList.toggle("alt",isView);document.body.classList.toggle("solo",solo);
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===h));
  ids.forEach(id=>{document.getElementById(id).style.display=solo?(id===h?"":"none"):(SOLO.includes(id)?"none":"")});
